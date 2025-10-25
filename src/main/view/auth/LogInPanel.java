@@ -1,9 +1,13 @@
 
 package main.view.auth;
 
+import java.awt.Window;
 import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 import main.models.User;
 import main.controller.LogInController;
+import main.view.accounting.AccountingMainFrame;
+import main.view.student.StudentMainFrame;
 
 public class LogInPanel extends javax.swing.JPanel {
 
@@ -14,7 +18,10 @@ public class LogInPanel extends javax.swing.JPanel {
     private NavigationListener listener;
     
     private LogInController logInController;
-     
+    
+    private AccountingMainFrame accountingFrame;
+    private StudentMainFrame studentFrame;
+   
     public void setNavigationListener(NavigationListener listener){
         this.listener = listener;
     }
@@ -198,13 +205,27 @@ public class LogInPanel extends javax.swing.JPanel {
                     
                     break;
                 case 2: // accounting
-                    listener.onNavigate("accountingMain");
-                    break;
+                    Window owner = SwingUtilities.getWindowAncestor(this);
+                    if(owner != null){
+                        owner.setVisible(false);
+                    }
+                        accountingFrame = new AccountingMainFrame();
+                        accountingFrame.setLocationRelativeTo(null);
+                        accountingFrame.setVisible(true);
+                        break;
                 case 3: // staff
                     listener.onNavigate("staffMain");
                     break;
                 case 4: // student   
-                    listener.onNavigate("studentMain");
+                    owner = SwingUtilities.getWindowAncestor(this);
+                    if(owner != null){
+                        owner.setVisible(false);
+                    }
+                        studentFrame = new StudentMainFrame();
+                        studentFrame.setLocationRelativeTo(null);
+                        studentFrame.setVisible(true);
+                        break;
+                default:
                     break;
             }
         } 

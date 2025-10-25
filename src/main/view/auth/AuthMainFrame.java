@@ -1,23 +1,23 @@
 
 package main.view.auth;
+
+import com.formdev.flatlaf.fonts.roboto.FlatRobotoFont;
+import java.awt.Font;
+import javax.swing.UIManager;
+
 import main.view.staff.*;
 import main.view.student.*;
 import main.view.accounting.*;
 
-public class MainFrame extends javax.swing.JFrame {
+public class AuthMainFrame extends javax.swing.JFrame {
     
     // auth panels
     private LogInPanel loginPanel;
     private SignUpPanel signupPanel;
     private VerifyEmailPanel verifyEmailPanel;
     private VerifySuccessPanel verifySuccessPanel;
-    
-    // main panels
-    private StaffMainPanel staffMainPanel;
-    private StudentMainPanel studentMainPanel;
-    private AccountingMainPanel accountingMainPanel;
 
-    public MainFrame() {
+    public AuthMainFrame() {
         initComponents();
         initPanels();
         setupNavigationListener();
@@ -35,6 +35,7 @@ public class MainFrame extends javax.swing.JFrame {
         pnlMainContent = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlMainContent.setLayout(new java.awt.CardLayout());
@@ -50,21 +51,12 @@ public class MainFrame extends javax.swing.JFrame {
         verifyEmailPanel = new VerifyEmailPanel();
         verifySuccessPanel = new VerifySuccessPanel();
         
-        // main panels
-        staffMainPanel = new StaffMainPanel();
-        studentMainPanel = new StudentMainPanel();
-        accountingMainPanel = new AccountingMainPanel();
-        
         pnlMainContent.add(loginPanel, "login");
         pnlMainContent.add(signupPanel, "signup");
         pnlMainContent.add(verifyEmailPanel, "verifyEmail");
         pnlMainContent.add(verifySuccessPanel, "verifySuccess");
         
-        pnlMainContent.add(staffMainPanel, "staffMain");
-        pnlMainContent.add(studentMainPanel, "studentMain");
-        pnlMainContent.add(accountingMainPanel, "accountingMain");
-        
-        showPanel("login");   
+        showPanel("login"); // temporary panel to show, or testing purposes only
     }
     
     private void setupNavigationListener(){
@@ -73,11 +65,7 @@ public class MainFrame extends javax.swing.JFrame {
             signupPanel.setNavigationListener(destination -> showPanel(destination));
             verifyEmailPanel.setNavigationListener(destination -> showPanel(destination));
             verifySuccessPanel.setNavigationListener(destination -> showPanel(destination));
-            
-        // main panels
-            staffMainPanel.setNavigationListener(destination -> showPanel(destination));
-            studentMainPanel.setNavigationListener(destination -> showPanel(destination));
-            accountingMainPanel.setNavigationListener(destination -> showPanel(destination));
+    
     }
     
     private void showPanel(String name){
@@ -99,21 +87,26 @@ public class MainFrame extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(AuthMainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(AuthMainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(AuthMainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(AuthMainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
         //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        
+        FlatRobotoFont.install();
+        UIManager.put("defaultFont", new Font(FlatRobotoFont.FAMILY, Font.PLAIN, 13));
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new MainFrame().setVisible(true);
+                new AuthMainFrame().setVisible(true);
             }
         });
     }

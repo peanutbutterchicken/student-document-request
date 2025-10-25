@@ -38,10 +38,11 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
         btnCourse = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
 
-        setPreferredSize(new java.awt.Dimension(300, 650));
+        setPreferredSize(new java.awt.Dimension(300, 600));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(16, 25, 84));
+        jPanel1.setPreferredSize(new java.awt.Dimension(240, 600));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblTitle1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -51,8 +52,8 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
 
         lblTitle2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTitle2.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitle2.setText("Student Document Request");
-        jPanel1.add(lblTitle2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+        lblTitle2.setText("StudentDocument Request");
+        jPanel1.add(lblTitle2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 160, -1));
 
         btnAudit.setBackground(new java.awt.Color(235, 238, 243));
         btnAudit.setText("AUDIT");
@@ -61,7 +62,7 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
                 btnAuditActionPerformed(evt);
             }
         });
-        jPanel1.add(btnAudit, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 340, 200, 40));
+        jPanel1.add(btnAudit, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 340, 170, 40));
 
         btnDashboard1.setBackground(new java.awt.Color(235, 238, 243));
         btnDashboard1.setText("DASHBOARD");
@@ -70,7 +71,7 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
                 btnDashboard1ActionPerformed(evt);
             }
         });
-        jPanel1.add(btnDashboard1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 100, 200, 40));
+        jPanel1.add(btnDashboard1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, 170, 40));
 
         btnRequest.setBackground(new java.awt.Color(235, 238, 243));
         btnRequest.setText("REQUEST");
@@ -79,7 +80,7 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
                 btnRequestActionPerformed(evt);
             }
         });
-        jPanel1.add(btnRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 160, 200, 40));
+        jPanel1.add(btnRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 170, 40));
 
         btnStudents.setBackground(new java.awt.Color(235, 238, 243));
         btnStudents.setText("STUDENTS");
@@ -88,7 +89,7 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
                 btnStudentsActionPerformed(evt);
             }
         });
-        jPanel1.add(btnStudents, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 220, 200, 40));
+        jPanel1.add(btnStudents, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 170, 40));
 
         btnCourse.setBackground(new java.awt.Color(235, 238, 243));
         btnCourse.setText("COURSE");
@@ -97,15 +98,15 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
                 btnCourseActionPerformed(evt);
             }
         });
-        jPanel1.add(btnCourse, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 280, 200, 40));
+        jPanel1.add(btnCourse, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, 170, 40));
 
         jButton1.setBackground(new java.awt.Color(16, 25, 84));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Log out");
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 550, 80, 30));
+        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 550, 80, 30));
 
-        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 230, 600));
+        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 180, 600));
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAuditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAuditActionPerformed

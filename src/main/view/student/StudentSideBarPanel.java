@@ -1,18 +1,18 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
+
 package main.view.student;
 
-/**
- *
- * @author markj
- */
 public class StudentSideBarPanel extends javax.swing.JPanel {
 
-    /**
-     * Creates new form SideBarPanel
-     */
+    public interface NavigationListener{
+        void onNavigate(String destination);
+    }
+    
+    private NavigationListener listener;
+     
+    public void setNavigationListener(NavigationListener listener){
+        this.listener = listener;
+    }
+    
     public StudentSideBarPanel() {
         initComponents();
     }
@@ -29,9 +29,9 @@ public class StudentSideBarPanel extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         lblTitle1 = new javax.swing.JLabel();
         lblTitle2 = new javax.swing.JLabel();
-        btnDashboard1 = new javax.swing.JButton();
+        btnRequest = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
-        btnDashboard2 = new javax.swing.JButton();
+        btnDashBoard = new javax.swing.JButton();
 
         setPreferredSize(new java.awt.Dimension(300, 650));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -49,45 +49,45 @@ public class StudentSideBarPanel extends javax.swing.JPanel {
         lblTitle2.setText("Student Document Request");
         jPanel1.add(lblTitle2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
-        btnDashboard1.setBackground(new java.awt.Color(235, 238, 243));
-        btnDashboard1.setText("ALL REQUEST");
-        btnDashboard1.addActionListener(new java.awt.event.ActionListener() {
+        btnRequest.setBackground(new java.awt.Color(235, 238, 243));
+        btnRequest.setText("REQUEST");
+        btnRequest.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnDashboard1ActionPerformed(evt);
+                btnRequestActionPerformed(evt);
             }
         });
-        jPanel1.add(btnDashboard1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 160, 200, 40));
+        jPanel1.add(btnRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 160, 140, 40));
 
         jButton1.setBackground(new java.awt.Color(16, 25, 84));
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Log out");
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 550, 80, 30));
+        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 550, 80, 30));
 
-        btnDashboard2.setBackground(new java.awt.Color(235, 238, 243));
-        btnDashboard2.setText("REQUEST DOCUMENT");
-        btnDashboard2.addActionListener(new java.awt.event.ActionListener() {
+        btnDashBoard.setBackground(new java.awt.Color(235, 238, 243));
+        btnDashBoard.setText("DASHBOARD");
+        btnDashBoard.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnDashboard2ActionPerformed(evt);
+                btnDashBoardActionPerformed(evt);
             }
         });
-        jPanel1.add(btnDashboard2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 100, 200, 40));
+        jPanel1.add(btnDashBoard, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 100, 150, 40));
 
-        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 230, 600));
+        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 175, 600));
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnDashboard1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboard1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnDashboard1ActionPerformed
+    private void btnRequestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRequestActionPerformed
+        if(listener != null) listener.onNavigate("studentRequestPanel");
+    }//GEN-LAST:event_btnRequestActionPerformed
 
-    private void btnDashboard2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboard2ActionPerformed
+    private void btnDashBoardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashBoardActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnDashboard2ActionPerformed
+    }//GEN-LAST:event_btnDashBoardActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnDashboard1;
-    private javax.swing.JButton btnDashboard2;
+    private javax.swing.JButton btnDashBoard;
+    private javax.swing.JButton btnRequest;
     private javax.swing.JButton jButton1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblTitle1;

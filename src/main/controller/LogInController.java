@@ -46,6 +46,6 @@ public class LogInController {
     }
     
     public int getRole(User user){
-        return user.getRoleID();
+        return user.getRoleId();
     }
 }

@@ -24,19 +24,19 @@ public class User {
     public static void setCurrentUser(User user){
         currentUser = user;
     }
-    public int getID() {
+    public int getId() {
         return ID;
     }
     
-    public void setID(int ID) {
+    public void setId(int ID) {
         this.ID = ID;
     }
 
-    public int getRoleID() {
+    public int getRoleId() {
         return roleID;
     }
 
-    public void setRoleID(int roleID) {
+    public void setRoleId(int roleID) {
         this.roleID = roleID;
     }
 

@@ -4,6 +4,14 @@
  */
 package main.view.general;
 
+import com.formdev.flatlaf.FlatClientProperties;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
+import static java.awt.Frame.NORMAL;
+import javax.swing.JLabel;
+import javax.swing.table.TableCellRenderer;
+import util.CheckBoxTableHeaderRenderer;
+import util.TableHeaderAlignment;
+
 /**
  *
  * @author markj
@@ -15,6 +23,7 @@ public class AccountingRequestsPanel extends javax.swing.JPanel {
      */
     public AccountingRequestsPanel() {
         initComponents();
+        init();
     }
 
     /**
@@ -28,76 +37,233 @@ public class AccountingRequestsPanel extends javax.swing.JPanel {
 
         pnlBackground = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
-        lblInsights = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        lblInsights1 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         lblWeeklyReports = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jSeparator1 = new javax.swing.JSeparator();
+        jtxtSearch = new javax.swing.JTextField();
+        jcmbFilter = new javax.swing.JComboBox<>();
+        buttonAction1 = new util.ButtonAction();
+        buttonAction2 = new util.ButtonAction();
 
-        setPreferredSize(new java.awt.Dimension(670, 600));
+        setPreferredSize(new java.awt.Dimension(830, 600));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlBackground.setBackground(new java.awt.Color(235, 238, 243));
         pnlBackground.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblInsights.setBackground(new java.awt.Color(255, 255, 255));
-        lblInsights.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblInsights.setForeground(new java.awt.Color(60, 63, 65));
-        lblInsights.setText("Accepted Request/s");
+        jLabel2.setFont(new java.awt.Font("Roboto", 1, 48)); // NOI18N
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setText("0");
+        jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, 70, 50));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblInsights)
-                .addContainerGap(62, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblInsights)
-                .addContainerGap(94, Short.MAX_VALUE))
-        );
+        lblInsights1.setBackground(new java.awt.Color(255, 255, 255));
+        lblInsights1.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        lblInsights1.setText("Accepted Request/s");
+        jPanel1.add(lblInsights1, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 6, -1, -1));
 
-        pnlBackground.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 50, 200, 120));
+        pnlBackground.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 170, 90));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblWeeklyReports.setBackground(new java.awt.Color(255, 255, 255));
-        lblWeeklyReports.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblWeeklyReports.setForeground(new java.awt.Color(60, 63, 65));
+        lblWeeklyReports.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
         lblWeeklyReports.setText("Pending Request/s");
+        jPanel2.add(lblWeeklyReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 6, -1, -1));
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblWeeklyReports)
-                .addContainerGap(70, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblWeeklyReports)
-                .addContainerGap(94, Short.MAX_VALUE))
-        );
+        jLabel1.setFont(new java.awt.Font("Roboto", 1, 48)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("0");
+        jLabel1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, 70, 50));
 
-        pnlBackground.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 50, 200, 120));
+        pnlBackground.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, 170, 90));
 
-        add(pnlBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 670, 600));
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+
+        jTable1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        jTable1.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "SELECT", "# ", "Date Requested", "StudentID", "Name", "Course", "Documents", "Status"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        jTable1.getTableHeader().setReorderingAllowed(false);
+        jScrollPane1.setViewportView(jTable1);
+        if (jTable1.getColumnModel().getColumnCount() > 0) {
+            jTable1.getColumnModel().getColumn(0).setMaxWidth(30);
+            jTable1.getColumnModel().getColumn(1).setMaxWidth(40);
+            jTable1.getColumnModel().getColumn(2).setMinWidth(100);
+            jTable1.getColumnModel().getColumn(2).setMaxWidth(100);
+            jTable1.getColumnModel().getColumn(4).setMinWidth(200);
+            jTable1.getColumnModel().getColumn(4).setMaxWidth(200);
+            jTable1.getColumnModel().getColumn(5).setMinWidth(80);
+            jTable1.getColumnModel().getColumn(5).setMaxWidth(80);
+        }
+
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 790, 410));
+
+        jSeparator1.setAlignmentX(0.0F);
+        jSeparator1.setAlignmentY(0.0F);
+        jPanel3.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 47, 830, -1));
+        jPanel3.add(jtxtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 270, 30));
+
+        jcmbFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Filter", "Item 2", "Item 3", "Item 4" }));
+        jPanel3.add(jcmbFilter, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 10, -1, 30));
+
+        buttonAction1.setText("Edit");
+        buttonAction1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                buttonAction1ActionPerformed(evt);
+            }
+        });
+        jPanel3.add(buttonAction1, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 10, -1, 30));
+
+        buttonAction2.setText("Delete");
+        jPanel3.add(buttonAction2, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, -1, -1));
+
+        pnlBackground.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 790, 460));
+
+        add(pnlBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 830, 600));
     }// </editor-fold>//GEN-END:initComponents
 
+    private void buttonAction1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buttonAction1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_buttonAction1ActionPerformed
+    
+    private void init(){
+        
+        jTable1.getTableHeader().putClientProperty(FlatClientProperties.STYLE, ""
+        + "height:30;"
+        + "hoverBackground:null;"
+        + "pressedBackground:null;"
+        + "separatorColor: $TableHeader.background;"
+        + "font:bold;");
+        
+        jTable1.putClientProperty(FlatClientProperties.STYLE, ""
+        + "rowHeight:30;"
+        + "showHorizontalLines:true;"
+        + "intercellSpacing:0,1;"
+        + "cellFocusColor:$TableHeader.hoverBackground;"
+        + "selectionBackground:$TableHeader.hoverBackground;" 
+        + "selectionForeground: $Table.foreground;");
+        
+        jScrollPane1.getVerticalScrollBar().putClientProperty(FlatClientProperties.STYLE, ""
+        + "trackArc:999;"
+        + "trackInsets:3,3,3,3;"
+        + "thumbInsets:3,3,3,3;"
+        + "background:$Table.background;");
+        
+        jTable1.getColumnModel().getColumn(0).setHeaderRenderer(new CheckBoxTableHeaderRenderer(jTable1, NORMAL));
+        jTable1.getTableHeader().setDefaultRenderer(new TableHeaderAlignment(jTable1));
+        
+        jtxtSearch.putClientProperty(FlatClientProperties.STYLE, ""
+        + "arc:15;"
+        + "borderWidth:0;"
+        + "focusWidth:0;"
+        + "innerFocusWidth:0;"
+        + "margin:5,20,5,20;"
+        + "background:$Panel.background;");
+        
+        jtxtSearch.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search");
+        jtxtSearch.putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON, new FlatSVGIcon("main/view/resources/icons/search.svg"));
+        
+        jcmbFilter.putClientProperty(FlatClientProperties.STYLE, ""
+        + "arc:7;"
+                + "borderWidth:1;"
+                + "focusWidth:0;"
+                + "innerFocusWidth:0;");
+
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private util.ButtonAction buttonAction1;
+    private util.ButtonAction buttonAction2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JLabel lblInsights;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JComboBox<String> jcmbFilter;
+    private javax.swing.JTextField jtxtSearch;
+    private javax.swing.JLabel lblInsights1;
     private javax.swing.JLabel lblWeeklyReports;
     private javax.swing.JPanel pnlBackground;
     // End of variables declaration//GEN-END:variables

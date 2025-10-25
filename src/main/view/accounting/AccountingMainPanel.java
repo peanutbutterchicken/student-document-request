@@ -3,7 +3,6 @@ package main.view.accounting;
 
 import main.view.general.DashboardPanel;
 import main.view.general.AccountingRequestsPanel;
-import main.view.general.StudentsPanel;
 import main.view.general.CoursePanel;
 import main.view.general.AuditPanel;
 
@@ -11,7 +10,6 @@ public class AccountingMainPanel extends javax.swing.JPanel {
     
     private DashboardPanel dashboardPanel;
     private AccountingRequestsPanel accountingRequestsPanel;
-    private StudentsPanel studentsPanel;
     private CoursePanel coursePanel;
     private AuditPanel auditPanel;
     
@@ -56,13 +54,11 @@ public class AccountingMainPanel extends javax.swing.JPanel {
      
         dashboardPanel = new DashboardPanel();
         accountingRequestsPanel = new AccountingRequestsPanel();
-        studentsPanel = new StudentsPanel();
         coursePanel = new CoursePanel();
         auditPanel = new AuditPanel();
         
         pnlMainContent.add(dashboardPanel, "dashboardPanel");
         pnlMainContent.add(accountingRequestsPanel, "accountingRequestsPanel");
-        pnlMainContent.add(studentsPanel, "studentsPanel");
         pnlMainContent.add(coursePanel, "coursePanel");
         pnlMainContent.add(auditPanel, "auditPanel");
         

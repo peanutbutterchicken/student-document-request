@@ -36,7 +36,7 @@ public class UserDAO {
                 Connection conn = ConnectionProvider.createConnection();
                 PreparedStatement stmt = conn.prepareStatement("insert into user(role_id, firstname, lastname, middlename, email, password_hash) values(?, ?, ?, ?, ?, ?)")
             ) {
-                stmt.setInt(1, currentUser.getRoleID());
+                stmt.setInt(1, currentUser.getRoleId());
                 stmt.setString(2, currentUser.getFirstname());
                 stmt.setString(3, currentUser.getLastname());
                 stmt.setString(4, currentUser.getMiddlename());
@@ -54,12 +54,13 @@ public class UserDAO {
     public User LoginUser(User user){
         try(
             Connection conn = ConnectionProvider.createConnection();
-            PreparedStatement stmt = conn.prepareStatement("select role_id, firstname, lastname, middlename from user where email = ?")
+            PreparedStatement stmt = conn.prepareStatement("select id, role_id, firstname, lastname, middlename from user where email = ?")
         )  {
             stmt.setString(1, user.getEmail());
             ResultSet rs = stmt.executeQuery();
             while(rs.next()){
-                user.setRoleID(rs.getInt("role_id"));
+                user.setId(rs.getInt("id"));
+                user.setRoleId(rs.getInt("role_id"));
                 user.setFirstname(rs.getString("firstname"));
                 user.setLastname(rs.getString("lastname"));
                 user.setMiddlename(rs.getString("middlename"));

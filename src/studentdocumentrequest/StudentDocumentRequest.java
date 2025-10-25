@@ -1,9 +1,11 @@
 package studentdocumentrequest;
 
 //testing frames
-import main.view.auth.MainFrame;
+import main.view.auth.AuthMainFrame;
 
 import com.formdev.flatlaf.FlatLightLaf;
+import main.view.accounting.AccountingMainFrame;
+import main.view.student.StudentMainFrame;
 
 
 
@@ -20,11 +22,19 @@ public class StudentDocumentRequest {
 //       mainFrame.setVisible(true);
    
 
-    // testing frames
-    MainFrame authFrame = new MainFrame();
+    // first frame to run
+    AuthMainFrame authFrame = new AuthMainFrame();
     authFrame.setLocationRelativeTo(null);
     authFrame.setVisible(true);
 
-    }
     
+    // testing frames per role
+//    AccountingMainFrame frame = new AccountingMainFrame();
+//    frame.setLocationRelativeTo(null);
+//    frame.setVisible(true);
+//    StudentMainFrame frame = new StudentMainFrame();
+//    frame.setLocationRelativeTo(null);
+//    frame.setVisible(true);
+//    }
+    }
 }
