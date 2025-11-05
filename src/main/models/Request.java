@@ -27,6 +27,7 @@ public class Request {
     private String addressOfSchoolLastAttended;
     private String remarks;
     private int modeOfDelivery;
+    private String contactNo;
     
     private String createdAt;
     private String updatedAt;
@@ -36,10 +37,14 @@ public class Request {
     private String requestStatus;
     private String studentStatus;
     private String purposeType;
+    private String modeOfDeliveryType;
     private List<Document> documents;
-
     
-    public Request(int courseID, String studentNo, String birthDate, String birtPlace, String lastSemAttended, String presentHomeAdd, String nameOfSchoolLastAttended, String addressOfSchoolLastAttended, int studentStatusID, int purposeID, String createdAt, String updatedAt, String remarks, int modeOfDelivery) {
+    public Request(){
+        
+    }
+    
+    public Request(int courseID, String studentNo, String birthDate, String birtPlace, String lastSemAttended, String presentHomeAdd, String nameOfSchoolLastAttended, String addressOfSchoolLastAttended, int studentStatusID, int purposeID, String createdAt, String updatedAt, String remarks, int modeOfDelivery, String contactNo) {
         this.courseID = courseID;
         this.studentNo = studentNo;
         this.birthDate = birthDate;
@@ -53,7 +58,28 @@ public class Request {
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.remarks = remarks;
+        this.contactNo = contactNo;
         this.modeOfDelivery = modeOfDelivery;
+    }
+    
+    public Request(int id, int userId, int requestStatusId, int courseId, String studentNo, String bDate, String bPlace, String lastSemAttended, String presentHomeAdd, String nameofSchoolLast, String addressOfSchoolLast, int studentStatusId, int purposeId, String createdAt, String updatedAt, String remarks, int modeOfDeliveryId){
+        this.ID = id;
+        this.userID = userId;
+        this.requestStatusID = requestStatusId;
+        this.courseID = courseId;
+        this.studentNo = studentNo;
+        this.birthDate = bDate;
+        this.birthPlace = bPlace;
+        this.lastSemAttended = lastSemAttended;
+        this.presentHomeAdd = presentHomeAdd;
+        this.nameOfSchoolLastAttended = nameofSchoolLast;
+        this.addressOfSchoolLastAttended = addressOfSchoolLast;
+        this.studentStatusID = studentStatusId;
+        this.purposeID = purposeId;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.remarks = remarks;
+        this.modeOfDelivery = modeOfDeliveryId;
     }
 
     public int getModeOfDelivery() {
@@ -254,6 +280,22 @@ public class Request {
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
+    }
+
+    public String getModeOfDeliveryType() {
+        return modeOfDeliveryType;
+    }
+
+    public void setModeOfDeliveryType(String modeOfDeliveryType) {
+        this.modeOfDeliveryType = modeOfDeliveryType;
+    }
+
+    public String getContactNo() {
+        return contactNo;
+    }
+
+    public void setContactNo(String contactNo) {
+        this.contactNo = contactNo;
     }
     
 }

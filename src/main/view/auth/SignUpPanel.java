@@ -5,25 +5,37 @@ import main.models.User;
 import main.controller.SignUpController;
 import main.controller.EmailServiceController;
 import DAO.UserDAO;
+import com.formdev.flatlaf.FlatClientProperties;
 import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
+import raven.popup.DefaultOption;
+import raven.popup.GlassPanePopup;
+import raven.popup.component.SimplePopupBorder;
 
 public class SignUpPanel extends javax.swing.JPanel {
     
-     public interface NavigationListener{
+    private User user;
+    private UserDAO userDAO;
+    private SignUpController signUpController;
+    
+    private VerifyEmailPanel verifyEmailPanel;
+    private VerifySuccessPanel verifySuccessPanel;
+    
+    public interface NavigationListener{
         void onNavigate(String destination);
     }
     
     private NavigationListener listener;
-    private User user;
-    private UserDAO userDAO;
-    private SignUpController signUpController;
-     
+    
     public void setNavigationListener(NavigationListener listener){
         this.listener = listener;
     }
     
+    
+    
     public SignUpPanel() {
         initComponents();
+        initFlatStyle();
         userDAO = new UserDAO();
         signUpController = new SignUpController();
     }
@@ -38,25 +50,25 @@ public class SignUpPanel extends javax.swing.JPanel {
     private void initComponents() {
 
         pnlFormContainer = new javax.swing.JPanel();
-        lblLName = new javax.swing.JLabel();
-        jtxtLName = new javax.swing.JTextField();
-        jtxtFName = new javax.swing.JTextField();
-        lblTitle = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
-        lblEmail = new javax.swing.JLabel();
-        jtxtMName = new javax.swing.JTextField();
+        pnlSignup = new javax.swing.JPanel();
+        lblTitle1 = new javax.swing.JLabel();
         jtxtEmail = new javax.swing.JTextField();
-        lblFName = new javax.swing.JLabel();
-        lblMName = new javax.swing.JLabel();
-        lblPW = new javax.swing.JLabel();
-        lblCPW = new javax.swing.JLabel();
-        btnSignup = new javax.swing.JButton();
-        lblFName1 = new javax.swing.JLabel();
-        btnSwitchToLogin = new javax.swing.JButton();
+        lblEmail1 = new javax.swing.JLabel();
+        lblPW1 = new javax.swing.JLabel();
         jpConfirmPassword = new javax.swing.JPasswordField();
-        jpPassword = new javax.swing.JPasswordField();
         jCheckBoxShowPassword = new javax.swing.JCheckBox();
+        btnSignup = new javax.swing.JButton();
+        lblFName2 = new javax.swing.JLabel();
+        btnSwitchToLogin = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+        lblPW2 = new javax.swing.JLabel();
+        jpPassword = new javax.swing.JPasswordField();
+        lblFName1 = new javax.swing.JLabel();
+        jtxtFName = new javax.swing.JTextField();
+        jtxtLName = new javax.swing.JTextField();
+        lblLName = new javax.swing.JLabel();
+        lblMName = new javax.swing.JLabel();
+        jtxtMName = new javax.swing.JTextField();
         pnlImageContainer = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
 
@@ -64,102 +76,52 @@ public class SignUpPanel extends javax.swing.JPanel {
         setPreferredSize(new java.awt.Dimension(900, 600));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        pnlFormContainer.setBackground(new java.awt.Color(16, 25, 84));
+        pnlFormContainer.setBackground(new java.awt.Color(245, 245, 245));
         pnlFormContainer.setPreferredSize(new java.awt.Dimension(450, 600));
         pnlFormContainer.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblLName.setBackground(new java.awt.Color(255, 255, 255));
-        lblLName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblLName.setForeground(new java.awt.Color(255, 255, 255));
-        lblLName.setText("Last name");
-        pnlFormContainer.add(lblLName, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 170, -1, 30));
+        pnlSignup.setBackground(new java.awt.Color(255, 255, 255));
+        pnlSignup.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jtxtLName.setBackground(new java.awt.Color(255, 255, 255));
-        jtxtLName.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jtxtLNameActionPerformed(evt);
-            }
-        });
-        pnlFormContainer.add(jtxtLName, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 200, 170, 30));
+        lblTitle1.setBackground(new java.awt.Color(255, 255, 255));
+        lblTitle1.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
+        lblTitle1.setForeground(new java.awt.Color(0, 153, 51));
+        lblTitle1.setText("CREATE A NEW ACCOUNT");
+        pnlSignup.add(lblTitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 30, -1, -1));
 
-        jtxtFName.setBackground(new java.awt.Color(255, 255, 255));
-        jtxtFName.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jtxtFNameActionPerformed(evt);
-            }
-        });
-        pnlFormContainer.add(jtxtFName, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 200, 170, 30));
-
-        lblTitle.setBackground(new java.awt.Color(255, 255, 255));
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblTitle.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitle.setText("Register");
-        pnlFormContainer.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 130, -1, -1));
-
-        jTextField3.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField3.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField3ActionPerformed(evt);
-            }
-        });
-        pnlFormContainer.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 200, 170, 30));
-
-        jTextField4.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField4ActionPerformed(evt);
-            }
-        });
-        pnlFormContainer.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 200, 170, 30));
-
-        lblEmail.setBackground(new java.awt.Color(255, 255, 255));
-        lblEmail.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblEmail.setForeground(new java.awt.Color(255, 255, 255));
-        lblEmail.setText("Email");
-        pnlFormContainer.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 240, -1, 30));
-
-        jtxtMName.setBackground(new java.awt.Color(255, 255, 255));
-        jtxtMName.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jtxtMNameActionPerformed(evt);
-            }
-        });
-        pnlFormContainer.add(jtxtMName, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 270, 170, 30));
-
-        jtxtEmail.setBackground(new java.awt.Color(255, 255, 255));
+        jtxtEmail.setSelectionColor(new java.awt.Color(109, 76, 65));
         jtxtEmail.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jtxtEmailActionPerformed(evt);
+                jjtxtEmailActionPerformed(evt);
             }
         });
-        pnlFormContainer.add(jtxtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 270, 170, 30));
+        pnlSignup.add(jtxtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 280, 240, 30));
 
-        lblFName.setBackground(new java.awt.Color(255, 255, 255));
-        lblFName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblFName.setForeground(new java.awt.Color(255, 255, 255));
-        lblFName.setText("Already have an account?");
-        pnlFormContainer.add(lblFName, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 550, -1, 30));
+        lblEmail1.setBackground(new java.awt.Color(255, 255, 255));
+        lblEmail1.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        lblEmail1.setForeground(new java.awt.Color(0, 153, 51));
+        lblEmail1.setText("Email:");
+        pnlSignup.add(lblEmail1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 250, -1, 30));
 
-        lblMName.setBackground(new java.awt.Color(255, 255, 255));
-        lblMName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblMName.setForeground(new java.awt.Color(255, 255, 255));
-        lblMName.setText("Middle name");
-        pnlFormContainer.add(lblMName, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, -1, 30));
+        lblPW1.setBackground(new java.awt.Color(255, 255, 255));
+        lblPW1.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        lblPW1.setForeground(new java.awt.Color(0, 153, 51));
+        lblPW1.setText("Confirm Password:");
+        pnlSignup.add(lblPW1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 370, -1, 30));
+        pnlSignup.add(jpConfirmPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 400, 240, 30));
 
-        lblPW.setBackground(new java.awt.Color(255, 255, 255));
-        lblPW.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblPW.setForeground(new java.awt.Color(255, 255, 255));
-        lblPW.setText("Password");
-        pnlFormContainer.add(lblPW, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 310, -1, 30));
+        jCheckBoxShowPassword.setFont(new java.awt.Font("Roboto", 0, 11)); // NOI18N
+        jCheckBoxShowPassword.setForeground(new java.awt.Color(0, 153, 51));
+        jCheckBoxShowPassword.setText("Show password");
+        jCheckBoxShowPassword.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jCheckBoxShowPasswordActionPerformed(evt);
+            }
+        });
+        pnlSignup.add(jCheckBoxShowPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 450, 110, -1));
 
-        lblCPW.setBackground(new java.awt.Color(255, 255, 255));
-        lblCPW.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblCPW.setForeground(new java.awt.Color(255, 255, 255));
-        lblCPW.setText("Confirm Password");
-        pnlFormContainer.add(lblCPW, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 310, -1, 30));
-
-        btnSignup.setBackground(new java.awt.Color(154, 230, 32));
-        btnSignup.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSignup.setBackground(new java.awt.Color(0, 153, 51));
+        btnSignup.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
         btnSignup.setForeground(new java.awt.Color(255, 255, 255));
         btnSignup.setText("Sign up");
         btnSignup.addActionListener(new java.awt.event.ActionListener() {
@@ -167,17 +129,16 @@ public class SignUpPanel extends javax.swing.JPanel {
                 btnSignupActionPerformed(evt);
             }
         });
-        pnlFormContainer.add(btnSignup, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 410, 90, 30));
+        pnlSignup.add(btnSignup, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, 240, 40));
 
-        lblFName1.setBackground(new java.awt.Color(255, 255, 255));
-        lblFName1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblFName1.setForeground(new java.awt.Color(255, 255, 255));
-        lblFName1.setText("First name");
-        pnlFormContainer.add(lblFName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 170, -1, 30));
+        lblFName2.setBackground(new java.awt.Color(255, 255, 255));
+        lblFName2.setFont(new java.awt.Font("Roboto", 0, 10)); // NOI18N
+        lblFName2.setText("Already have an account?");
+        pnlSignup.add(lblFName2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 550, -1, 30));
 
         btnSwitchToLogin.setBackground(new java.awt.Color(16, 25, 84));
-        btnSwitchToLogin.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btnSwitchToLogin.setForeground(new java.awt.Color(255, 255, 255));
+        btnSwitchToLogin.setFont(new java.awt.Font("Roboto", 0, 10)); // NOI18N
+        btnSwitchToLogin.setForeground(new java.awt.Color(0, 153, 51));
         btnSwitchToLogin.setText("Log in");
         btnSwitchToLogin.setBorder(null);
         btnSwitchToLogin.setBorderPainted(false);
@@ -191,36 +152,56 @@ public class SignUpPanel extends javax.swing.JPanel {
                 btnSwitchToLoginActionPerformed(evt);
             }
         });
-        pnlFormContainer.add(btnSwitchToLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 550, 70, 30));
+        pnlSignup.add(btnSwitchToLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 550, 60, 30));
+        pnlSignup.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, -50, -1, -1));
 
-        jpConfirmPassword.setBackground(new java.awt.Color(255, 255, 255));
-        jpConfirmPassword.setForeground(new java.awt.Color(0, 0, 0));
-        jpConfirmPassword.setPreferredSize(new java.awt.Dimension(170, 30));
-        jpConfirmPassword.addActionListener(new java.awt.event.ActionListener() {
+        lblPW2.setBackground(new java.awt.Color(255, 255, 255));
+        lblPW2.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        lblPW2.setForeground(new java.awt.Color(0, 153, 51));
+        lblPW2.setText("Password:");
+        pnlSignup.add(lblPW2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, -1, 30));
+        pnlSignup.add(jpPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, 240, 30));
+
+        lblFName1.setBackground(new java.awt.Color(255, 255, 255));
+        lblFName1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblFName1.setForeground(new java.awt.Color(0, 153, 51));
+        lblFName1.setText("First name:");
+        pnlSignup.add(lblFName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, -1, 30));
+
+        jtxtFName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jpConfirmPasswordActionPerformed(evt);
+                jtxtFNameActionPerformed(evt);
             }
         });
-        pnlFormContainer.add(jpConfirmPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 340, -1, -1));
+        pnlSignup.add(jtxtFName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, 240, 30));
 
-        jpPassword.setBackground(new java.awt.Color(255, 255, 255));
-        jpPassword.setForeground(new java.awt.Color(0, 0, 0));
-        jpPassword.setPreferredSize(new java.awt.Dimension(170, 30));
-        jpPassword.addActionListener(new java.awt.event.ActionListener() {
+        jtxtLName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jpPasswordActionPerformed(evt);
+                jtxtLNameActionPerformed(evt);
             }
         });
-        pnlFormContainer.add(jpPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 340, -1, -1));
+        pnlSignup.add(jtxtLName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, 240, 30));
 
-        jCheckBoxShowPassword.setForeground(new java.awt.Color(255, 255, 255));
-        jCheckBoxShowPassword.setText("Show password");
-        jCheckBoxShowPassword.addActionListener(new java.awt.event.ActionListener() {
+        lblLName.setBackground(new java.awt.Color(255, 255, 255));
+        lblLName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblLName.setForeground(new java.awt.Color(0, 153, 51));
+        lblLName.setText("Last name");
+        pnlSignup.add(lblLName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, -1, 30));
+
+        lblMName.setBackground(new java.awt.Color(255, 255, 255));
+        lblMName.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblMName.setForeground(new java.awt.Color(0, 153, 51));
+        lblMName.setText("Middle name");
+        pnlSignup.add(lblMName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 190, -1, 30));
+
+        jtxtMName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jCheckBoxShowPasswordActionPerformed(evt);
+                jtxtMNameActionPerformed(evt);
             }
         });
-        pnlFormContainer.add(jCheckBoxShowPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 380, -1, -1));
+        pnlSignup.add(jtxtMName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 220, 240, 30));
+
+        pnlFormContainer.add(pnlSignup, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, 300, 580));
 
         add(pnlFormContainer, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 450, 600));
 
@@ -228,8 +209,8 @@ public class SignUpPanel extends javax.swing.JPanel {
         pnlImageContainer.setPreferredSize(new java.awt.Dimension(450, 600));
         pnlImageContainer.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/systemlogo.png"))); // NOI18N
-        pnlImageContainer.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, 430, 310));
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/fih.png"))); // NOI18N
+        pnlImageContainer.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 450, -1));
 
         add(pnlImageContainer, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 0, 450, 600));
     }// </editor-fold>//GEN-END:initComponents
@@ -242,21 +223,17 @@ public class SignUpPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jtxtFNameActionPerformed
 
-    private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField3ActionPerformed
-
-    private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField4ActionPerformed
-
     private void jtxtMNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtxtMNameActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jtxtMNameActionPerformed
 
-    private void jtxtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jtxtEmailActionPerformed
+    private void jjtxtEmailActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jjtxtEmailActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jtxtEmailActionPerformed
+    }//GEN-LAST:event_jjtxtEmailActionPerformed
+
+    private void jCheckBoxShowPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxShowPasswordActionPerformed
+        setCBoxShowPassword();
+    }//GEN-LAST:event_jCheckBoxShowPasswordActionPerformed
 
     private void btnSignupActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSignupActionPerformed
         if(FieldValidated()){
@@ -266,36 +243,74 @@ public class SignUpPanel extends javax.swing.JPanel {
             user.setMiddlename(jtxtMName.getText());
             
             user.setCurrentUser(user);
-            System.out.println("Shit works");
-            
-            signUpController.initiateEmailVerification();
-            if(listener != null) listener.onNavigate("verifyEmail");
+            loadEmailVerificationModal();
+            new SwingWorker<Void, Void>() {
+                @Override
+                protected Void doInBackground() {
+                    signUpController.initiateEmailVerification(); // runs off the EDT
+                    return null;
+                }
+
+                @Override
+                protected void done() {
+                    // update the modal (enable buttons, show status, etc.)
+    //                verifyEmailPanel.setEmailSentStatus(true);
+                }
+            }.execute();
         }
     }//GEN-LAST:event_btnSignupActionPerformed
+    
+    private void loadEmailVerificationModal(){
+        verifyEmailPanel = new VerifyEmailPanel(user.getEmail());
 
+        DefaultOption option = new DefaultOption(){
+            @Override
+            public boolean closeWhenClickOutside(){
+                return true;
+            }
+        };
+        String actions[] = new String[]{"Cancel", "Confirm"};
+        GlassPanePopup.showPopup(new SimplePopupBorder(verifyEmailPanel, "Email Verification", actions, (pc, i) -> {
+                if(i==1){
+                    if(signUpController.isOTPVerified(verifyEmailPanel.getInputOTP())){
+                        signUpController.registerUser(User.getCurrentUser());
+                        loadEmailVerifiedModal();
+                        pc.closePopup();
+                    }
+                }
+                else{
+                    pc.closePopup();
+                }
+            } 
+        ));  
+    }
+    
+    private void loadEmailVerifiedModal(){
+        verifySuccessPanel = new VerifySuccessPanel(user.getEmail());
+        DefaultOption option = new DefaultOption(){
+            @Override
+            public boolean closeWhenClickOutside(){
+                return true;
+            }
+        };
+        String actions[] = new String[]{"Cancel", "Continue"};
+        GlassPanePopup.showPopup(new SimplePopupBorder(verifySuccessPanel, "Email Verified", actions, (pc, i) -> {
+                if(i==1){
+                    if(listener != null) listener.onNavigate("login");
+                     pc.closePopup();
+                }
+                else{
+                    pc.closePopup();
+                }
+            } 
+        ));  
+    }
     private void btnSwitchToLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSwitchToLoginActionPerformed
         if(listener != null) listener.onNavigate("login");
         clearFields();
+        uncheckShowPassword();
     }//GEN-LAST:event_btnSwitchToLoginActionPerformed
-
-    private void jpConfirmPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jpConfirmPasswordActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jpConfirmPasswordActionPerformed
-
-    private void jpPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jpPasswordActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jpPasswordActionPerformed
-
-    private void jCheckBoxShowPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxShowPasswordActionPerformed
-        if(jCheckBoxShowPassword.isSelected()){
-            jpPassword.setEchoChar((char)0);
-            jpConfirmPassword.setEchoChar((char)0);
-        }
-        else{
-            jpPassword.setEchoChar('\u2022');
-            jpConfirmPassword.setEchoChar('\u2022');
-        }
-    }//GEN-LAST:event_jCheckBoxShowPasswordActionPerformed
+    
     private boolean FieldValidated(){
         
         if(signUpController.isFieldsEmpty(jtxtFName.getText(), jtxtLName.getText(), jtxtMName.getText(),
@@ -339,29 +354,113 @@ public class SignUpPanel extends javax.swing.JPanel {
         jpPassword.setText("");
         jpConfirmPassword.setText("");
     }
+    
+    private void setCBoxShowPassword(){
+        if(jCheckBoxShowPassword.isSelected()){
+            jpPassword.setEchoChar((char)0);
+            jpConfirmPassword.setEchoChar((char)0);
+        }
+        else{
+            jpPassword.setEchoChar('\u2022');
+            jpConfirmPassword.setEchoChar('\u2022');
+        }
+    }
+    
+    private void uncheckShowPassword(){
+        if(jCheckBoxShowPassword.isSelected()){
+            jCheckBoxShowPassword.doClick();
+        }
+    }
+    
+    private void initFlatStyle(){
+    pnlSignup.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc: 15;");
 
+    jtxtFName.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc: 10;"
+            + "borderWidth: 2;"
+            + "borderColor: #009933;"
+            + "focusWidth: 0;"
+            + "innerFocusWidth: 0;"
+            + "focusedBorderColor: #009933;");
+
+    jtxtMName.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc: 10;"
+            + "borderWidth: 2;"
+            + "borderColor: #009933;"
+            + "focusWidth: 0;"
+            + "innerFocusWidth: 0;"
+            + "focusedBorderColor: #009933;");
+
+    jtxtLName.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc: 10;"
+            + "borderWidth: 2;"
+            + "borderColor: #009933;"
+            + "focusWidth: 0;"
+            + "innerFocusWidth: 0;"
+            + "focusedBorderColor: #009933;");
+
+    jtxtEmail.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc: 10;"
+            + "borderWidth: 2;"
+            + "borderColor: #009933;"
+            + "focusWidth: 0;"
+            + "innerFocusWidth: 0;"
+            + "focusedBorderColor: #009933;");
+
+    jpPassword.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc: 10;"
+            + "borderWidth: 2;"
+            + "borderColor: #009933;"
+            + "focusWidth: 0;"
+            + "innerFocusWidth: 0;"
+            + "focusedBorderColor: #009933;");
+
+    jpConfirmPassword.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc: 10;"
+            + "borderWidth: 2;"
+            + "borderColor: #009933;"
+            + "focusWidth: 0;"
+            + "innerFocusWidth: 0;"
+            + "focusedBorderColor: #009933;");
+
+    btnSignup.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc: 12;");
+
+    jCheckBoxShowPassword.putClientProperty(FlatClientProperties.STYLE, ""
+            + "icon.focusWidth: 0;"
+            + "icon.borderWidth: 2;"
+            + "icon.borderColor: #009933;"
+            + "icon.focusedBorderColor: #555;"
+            + "icon.selectedBorderColor: #FFFFFF;"
+            + "icon.checkmarkColor: #009933;;"
+            + "icon.background: #f0f0f0;"
+            + "icon.selectedBackground: #FFFFFF;"
+            + "icon.arc: 6;"
+    );  
+}
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSignup;
     private javax.swing.JButton btnSwitchToLogin;
     private javax.swing.JCheckBox jCheckBoxShowPassword;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JTextField jTextField3;
-    private javax.swing.JTextField jTextField4;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JPasswordField jpConfirmPassword;
     private javax.swing.JPasswordField jpPassword;
     private javax.swing.JTextField jtxtEmail;
     private javax.swing.JTextField jtxtFName;
     private javax.swing.JTextField jtxtLName;
     private javax.swing.JTextField jtxtMName;
-    private javax.swing.JLabel lblCPW;
-    private javax.swing.JLabel lblEmail;
-    private javax.swing.JLabel lblFName;
+    private javax.swing.JLabel lblEmail1;
     private javax.swing.JLabel lblFName1;
+    private javax.swing.JLabel lblFName2;
     private javax.swing.JLabel lblLName;
     private javax.swing.JLabel lblMName;
-    private javax.swing.JLabel lblPW;
-    private javax.swing.JLabel lblTitle;
+    private javax.swing.JLabel lblPW1;
+    private javax.swing.JLabel lblPW2;
+    private javax.swing.JLabel lblTitle1;
     private javax.swing.JPanel pnlFormContainer;
     private javax.swing.JPanel pnlImageContainer;
+    private javax.swing.JPanel pnlSignup;
     // End of variables declaration//GEN-END:variables
 }

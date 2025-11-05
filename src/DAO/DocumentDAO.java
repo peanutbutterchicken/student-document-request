@@ -34,4 +34,100 @@ public class DocumentDAO {
         }  
         return documents;
     }
+    
+    public List<Document> getSelectedDocuments(int requestId){
+        List<Document> docs = new ArrayList<>();
+        String sql = "SELECT "
+                + "d.id AS document_id, "
+                + "d.type AS document_type, "
+                + "d.description AS description, "
+                + "d.price AS price "
+                + "FROM requested_document rd "
+                + "JOIN document d on rd.document_id = d.id "
+                + "WHERE rd.request_id = ?";
+        
+        try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ){
+            stmt.setInt(1, requestId);
+            ResultSet rs = stmt.executeQuery();
+            
+            while(rs.next()){
+                Document doc = new Document();
+                doc.setId(rs.getInt("document_id"));
+                doc.setName(rs.getString("document_type"));
+                doc.setDescription(rs.getString("description"));
+                doc.setPrice(rs.getInt("price"));
+                docs.add(doc);
+            }
+        }
+        catch(SQLException e) {
+         e.printStackTrace();
+        }
+        return docs;
+    }
+    
+    public Document getDocumentById(int documentId){
+        Document document = null;
+        String sql = "SELECT * FROM document WHERE id = ?";
+        
+        try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+        ){
+            stmt.setInt(1, documentId);
+            try(ResultSet rs = stmt.executeQuery()){
+                while(rs.next()){
+                    document = new Document();
+                    document.setId(rs.getInt("id"));
+                    document.setName(rs.getString("type"));
+                    document.setDescription(rs.getString("description"));
+                    document.setPrice(rs.getInt("price"));
+                }
+            }
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }  
+        return document;
+    }
+    
+    public boolean addDocument(Document document){
+        String sql = "INSERT INTO document(type, description, price) VALUES(?, ? ,?)";
+        try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+        ){
+            stmt.setString(1, document.getName());
+            stmt.setString(2, document.getDescription());  
+            stmt.setInt(3, document.getPrice());
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }  
+        return false;
+    }
+    
+    public boolean updateDocumentById(Document document, int documentId){
+        String sql = "UPDATE document SET type = ?, description = ?, price = ?  WHERE id = ?";
+        try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+        ){
+            stmt.setString(1, document.getName());
+            stmt.setString(2, document.getDescription());
+            stmt.setInt(3, document.getPrice());
+            stmt.setInt(4,documentId);
+            
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }  
+        return false;
+    }
 }

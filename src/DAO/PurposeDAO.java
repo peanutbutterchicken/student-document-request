@@ -31,4 +31,25 @@ public class PurposeDAO {
         }  
         return purposes;
     }
+    
+    public String getPurposeTypeById(int purposeId) {
+        String purposeType = null;
+        String sql = "SELECT type FROM purpose WHERE id = ?";
+
+        try (
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)
+        ) {
+            stmt.setInt(1, purposeId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    purposeType = rs.getString("type");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return purposeType;
+    }
 }

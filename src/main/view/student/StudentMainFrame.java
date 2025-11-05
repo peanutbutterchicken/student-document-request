@@ -7,6 +7,7 @@ import raven.toast.Notifications;
 public class StudentMainFrame extends javax.swing.JFrame {
 
     private StudentRequestPanel studentRequestPanel;
+    private StudentDashBoardPanel studentDashBoardPanel;
     
     public interface NavigationListener{
         void onNavigate(String destination);
@@ -35,15 +36,20 @@ public class StudentMainFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        studentSideBarPanel = new main.view.student.StudentSideBarPanel();
+        studentSideBarPanel1 = new main.view.student.StudentSideBarPanel();
         pnlMainContent = new javax.swing.JPanel();
+        studentSideBarPanel = new main.view.student.StudentSideBarPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMaximumSize(new java.awt.Dimension(1024, 600));
+        setMinimumSize(new java.awt.Dimension(1024, 600));
+        setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(studentSideBarPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 170, 600));
 
+        pnlMainContent.setMaximumSize(new java.awt.Dimension(830, 600));
         pnlMainContent.setLayout(new java.awt.CardLayout());
-        getContentPane().add(pnlMainContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 0, 830, 600));
+        getContentPane().add(pnlMainContent, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 0, 830, 600));
+        getContentPane().add(studentSideBarPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 190, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -84,10 +90,12 @@ public class StudentMainFrame extends javax.swing.JFrame {
     }
     private void initPanels(){
         studentRequestPanel = new StudentRequestPanel();
+        studentDashBoardPanel = new StudentDashBoardPanel();
         
         pnlMainContent.add(studentRequestPanel, "studentRequestPanel");
+        pnlMainContent.add(studentDashBoardPanel, "studentDashBoardPanel");
         
-        showPanel("studentRequestPanel"); 
+        showPanel("studentDashBoardPanel"); 
     }
     
     private void setupNavigationListener(){
@@ -97,10 +105,19 @@ public class StudentMainFrame extends javax.swing.JFrame {
     private void showPanel(String name){
         java.awt.CardLayout layout = (java.awt.CardLayout) pnlMainContent.getLayout();
         layout.show(pnlMainContent, name);
+        
+        if("studentDashBoardPanel".equals(name) && studentDashBoardPanel != null){
+            studentDashBoardPanel.loadRequestStatuses();
+        }
+        
+        if("studentRequestPanel".equals(name) && studentRequestPanel != null){
+            studentRequestPanel.loadAllRequestSummary();
+        }
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel pnlMainContent;
     private main.view.student.StudentSideBarPanel studentSideBarPanel;
+    private main.view.student.StudentSideBarPanel studentSideBarPanel1;
     // End of variables declaration//GEN-END:variables
 }

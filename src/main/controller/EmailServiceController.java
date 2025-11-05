@@ -5,6 +5,8 @@ package main.controller;
  *
  * @author markj
  */
+import DAO.SystemEmailCredentialDAO;
+import java.io.File;
 import java.util.Properties;
 
 import javax.mail.Message;
@@ -20,6 +22,12 @@ import main.models.User;
 
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.List;
+import javax.mail.Authenticator;
+import javax.mail.Multipart;
+import javax.mail.internet.MimeBodyPart;
+import javax.mail.internet.MimeMultipart;
+import main.models.SystemEmailCredential;
 
 public class EmailServiceController {
     
@@ -28,18 +36,18 @@ public class EmailServiceController {
         String to = User.getCurrentUser().getEmail();
 
         // Sender's email using properties file. File is not inside the repo to hide credentials. Problem is when the source code is run on another machine, have to make proper alternative.
-        Properties credentialProps = new Properties();
-        String senderEmail = null, senderAppPassword = null;
-
-        try(FileReader fr = new FileReader("src/config/SenderEmailCredentials.properties")){
-            credentialProps.load(fr);
-            senderEmail = credentialProps.getProperty("senderEmail");
-            senderAppPassword = credentialProps.getProperty("appPassword");
-
-        } catch(IOException e){
-            System.err.println("Error reading properties file: " + e.getMessage());
-            e.printStackTrace();
+        String senderEmail, senderAppPassword;
+        
+        SystemEmailCredentialDAO dao = new SystemEmailCredentialDAO();
+        SystemEmailCredential creds = dao.getSystemEmailCredential();
+        
+        if(creds == null){
+            System.out.println("Error: System mailing credential" + " Provider Name: " + creds.getProviderName() + " Mail: " + creds.getEmail() + " App password: " + creds.getAppPassword());
+            return;
         }
+        senderEmail = creds.getEmail();
+        senderAppPassword = creds.getAppPassword();
+
 
         if (senderEmail == null || senderAppPassword == null) {
             System.err.println("Sender email or password not set. Exiting.");
@@ -76,7 +84,7 @@ public class EmailServiceController {
             message.setRecipients(Message.RecipientType.TO,
                     InternetAddress.parse(to));
             // Set Subject: header field
-            message.setSubject("Amaia LMS: Verification Code");
+            message.setSubject("Student Document Request System: Verification Code");
             
             // Now set the actual message
             message.setText(textMessage);
@@ -101,5 +109,71 @@ public class EmailServiceController {
             result = false;
         }
         return result;
+    }
+    
+    public void sendEmailWithAttachments(String to, String subject, String textMessage, List<File> attachments) {
+        SystemEmailCredentialDAO dao = new SystemEmailCredentialDAO();
+        SystemEmailCredential creds = dao.getSystemEmailCredential();
+
+        if (creds == null || creds.getEmail() == null || creds.getAppPassword() == null) {
+            System.err.println("Error: Missing email credentials in system_email_credential table.");
+            return;
+        }
+
+        final String username = creds.getEmail();
+        final String password = creds.getAppPassword();
+        String host = "smtp.gmail.com";
+
+        Properties props = new Properties();
+        props.put("mail.smtp.auth", "true");
+        props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.host", host);
+        props.put("mail.smtp.port", "587");
+
+        Session session = Session.getInstance(props,
+            new Authenticator() {
+                protected PasswordAuthentication getPasswordAuthentication() {
+                    return new PasswordAuthentication(username, password);
+                }
+            }
+        );
+
+        try {
+            Message message = new MimeMessage(session);
+            message.setFrom(new InternetAddress(username));
+            message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+            message.setSubject(subject);
+
+            // Create the message part
+            MimeBodyPart messageBodyPart = new MimeBodyPart();
+            messageBodyPart.setText(textMessage);
+
+            Multipart multipart = new MimeMultipart();
+            multipart.addBodyPart(messageBodyPart);
+
+            // Add attachments if any
+            if (attachments != null) {
+                for (File file : attachments) {
+                    if (file.exists() && file.isFile()) {
+                        MimeBodyPart attachPart = new MimeBodyPart();
+                        attachPart.attachFile(file);
+                        multipart.addBodyPart(attachPart);
+                    } else {
+                        System.err.println("Attachment skipped (invalid file): " + file.getAbsolutePath());
+                    }
+                }
+            }
+
+            // Set the complete message parts
+            message.setContent(multipart);
+
+            // Send message
+            Transport.send(message);
+
+            System.out.println("✅ Email sent successfully with attachments.");
+
+        } catch (MessagingException | java.io.IOException e) {
+            e.printStackTrace();
+        }
     }
 }

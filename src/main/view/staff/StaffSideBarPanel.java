@@ -1,6 +1,18 @@
 
 package main.view.staff;
 
+import com.formdev.flatlaf.FlatClientProperties;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
+import java.awt.Color;
+import java.awt.Window;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JButton;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+import main.models.User;
+import main.view.auth.AuthMainFrame;
+
 public class StaffSideBarPanel extends javax.swing.JPanel {
 
     public interface NavigationListener{
@@ -13,8 +25,13 @@ public class StaffSideBarPanel extends javax.swing.JPanel {
         this.listener = listener;
     }
     
+    private List<JButton> btns;
+    
     public StaffSideBarPanel() {
         initComponents();
+        init();
+        loadUserName();
+        loadUserRole();
     }
 
     /**
@@ -27,115 +44,309 @@ public class StaffSideBarPanel extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblTitle1 = new javax.swing.JLabel();
-        lblTitle2 = new javax.swing.JLabel();
-        btnAudit = new javax.swing.JButton();
-        btnDashboard1 = new javax.swing.JButton();
+        pnlButtonContainer = new javax.swing.JPanel();
+        btnDashBoard = new javax.swing.JButton();
         btnRequest = new javax.swing.JButton();
-        btnStudents = new javax.swing.JButton();
+        btnDocuments = new javax.swing.JButton();
+        btnReports = new javax.swing.JButton();
+        btnAudit = new javax.swing.JButton();
         btnCourse = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        btnLogout = new javax.swing.JButton();
+        pnlAdminContainer = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        lblRole = new javax.swing.JLabel();
+        lblUserName = new javax.swing.JLabel();
 
-        setPreferredSize(new java.awt.Dimension(300, 650));
+        setPreferredSize(new java.awt.Dimension(300, 600));
+        setRequestFocusEnabled(false);
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(16, 25, 84));
+        jPanel1.setPreferredSize(new java.awt.Dimension(194, 600));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblTitle1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTitle1.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitle1.setText("System");
-        jPanel1.add(lblTitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, -1, -1));
+        pnlButtonContainer.setBackground(new java.awt.Color(255, 255, 255));
+        pnlButtonContainer.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblTitle2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblTitle2.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitle2.setText("Student Document Request");
-        jPanel1.add(lblTitle2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
-
-        btnAudit.setBackground(new java.awt.Color(235, 238, 243));
-        btnAudit.setText("AUDIT");
-        btnAudit.addActionListener(new java.awt.event.ActionListener() {
+        btnDashBoard.setBackground(new java.awt.Color(0, 153, 51));
+        btnDashBoard.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        btnDashBoard.setForeground(new java.awt.Color(255, 255, 255));
+        btnDashBoard.setText("Dashboard");
+        btnDashBoard.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAuditActionPerformed(evt);
+                btnDashBoardActionPerformed(evt);
             }
         });
-        jPanel1.add(btnAudit, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 340, 200, 40));
+        pnlButtonContainer.add(btnDashBoard, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 170, 40));
 
-        btnDashboard1.setBackground(new java.awt.Color(235, 238, 243));
-        btnDashboard1.setText("DASHBOARD");
-        btnDashboard1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnDashboard1ActionPerformed(evt);
-            }
-        });
-        jPanel1.add(btnDashboard1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 100, 200, 40));
-
-        btnRequest.setBackground(new java.awt.Color(235, 238, 243));
-        btnRequest.setText("REQUEST");
+        btnRequest.setBackground(new java.awt.Color(0, 153, 51));
+        btnRequest.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        btnRequest.setForeground(new java.awt.Color(255, 255, 255));
+        btnRequest.setText("Request");
         btnRequest.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRequestActionPerformed(evt);
             }
         });
-        jPanel1.add(btnRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 160, 200, 40));
+        pnlButtonContainer.add(btnRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 170, 40));
 
-        btnStudents.setBackground(new java.awt.Color(235, 238, 243));
-        btnStudents.setText("STUDENTS");
-        btnStudents.addActionListener(new java.awt.event.ActionListener() {
+        btnDocuments.setBackground(new java.awt.Color(0, 153, 51));
+        btnDocuments.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        btnDocuments.setForeground(new java.awt.Color(255, 255, 255));
+        btnDocuments.setText("Documents");
+        btnDocuments.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnStudentsActionPerformed(evt);
+                btnDocumentsActionPerformed(evt);
             }
         });
-        jPanel1.add(btnStudents, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 220, 200, 40));
+        pnlButtonContainer.add(btnDocuments, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 170, 40));
 
-        btnCourse.setBackground(new java.awt.Color(235, 238, 243));
-        btnCourse.setText("COURSE");
+        btnReports.setBackground(new java.awt.Color(0, 153, 51));
+        btnReports.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        btnReports.setForeground(new java.awt.Color(255, 255, 255));
+        btnReports.setText("Reports");
+        btnReports.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnReportsActionPerformed(evt);
+            }
+        });
+        pnlButtonContainer.add(btnReports, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 170, 40));
+
+        btnAudit.setBackground(new java.awt.Color(0, 153, 51));
+        btnAudit.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        btnAudit.setForeground(new java.awt.Color(255, 255, 255));
+        btnAudit.setText("Audit");
+        btnAudit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAuditActionPerformed(evt);
+            }
+        });
+        pnlButtonContainer.add(btnAudit, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 170, 40));
+
+        btnCourse.setBackground(new java.awt.Color(0, 153, 51));
+        btnCourse.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        btnCourse.setForeground(new java.awt.Color(255, 255, 255));
+        btnCourse.setText("Course");
         btnCourse.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCourseActionPerformed(evt);
             }
         });
-        jPanel1.add(btnCourse, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 280, 200, 40));
+        pnlButtonContainer.add(btnCourse, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 260, 170, 40));
 
-        jButton1.setBackground(new java.awt.Color(16, 25, 84));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Log out");
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 550, 80, 30));
+        jPanel1.add(pnlButtonContainer, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 194, 410));
 
-        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 230, 600));
+        jLabel1.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 153, 51));
+        jLabel1.setText(" PDM - SDRS");
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 110, -1));
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnLogout.setForeground(new java.awt.Color(0, 153, 51));
+        btnLogout.setText("Log out");
+        btnLogout.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        btnLogout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLogoutActionPerformed(evt);
+            }
+        });
+        jPanel3.add(btnLogout, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 10, 80, 40));
+
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 540, 194, 60));
+
+        pnlAdminContainer.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel2.setBackground(new java.awt.Color(0, 153, 51));
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/icons/accountcirclebrown.png"))); // NOI18N
+        pnlAdminContainer.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 50, 50));
+
+        lblRole.setFont(new java.awt.Font("Roboto", 1, 10)); // NOI18N
+        lblRole.setForeground(new java.awt.Color(102, 102, 102));
+        lblRole.setText("User");
+        pnlAdminContainer.add(lblRole, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 40, 100, 10));
+
+        lblUserName.setFont(new java.awt.Font("Roboto", 1, 10)); // NOI18N
+        lblUserName.setText("First name, Last name");
+        pnlAdminContainer.add(lblUserName, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 20, 120, -1));
+
+        jPanel1.add(pnlAdminContainer, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 470, 194, 70));
+
+        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 194, 600));
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnAuditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAuditActionPerformed
-        if(listener != null) listener.onNavigate("audit");
-    }//GEN-LAST:event_btnAuditActionPerformed
-
-    private void btnDashboard1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashboard1ActionPerformed
-        if(listener != null) listener.onNavigate("dashboard");
-    }//GEN-LAST:event_btnDashboard1ActionPerformed
+    private void btnDashBoardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDashBoardActionPerformed
+        if(listener != null) listener.onNavigate("staffDashBoardPanel");
+        setSelectedBtnDesign(btns, btnDashBoard);
+    }//GEN-LAST:event_btnDashBoardActionPerformed
 
     private void btnRequestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRequestActionPerformed
-        if(listener != null) listener.onNavigate("request");
+        if(listener != null) listener.onNavigate("staffRequestPanel");
+        setSelectedBtnDesign(btns, btnRequest);
     }//GEN-LAST:event_btnRequestActionPerformed
 
-    private void btnStudentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStudentsActionPerformed
-        if(listener != null) listener.onNavigate("students");
-    }//GEN-LAST:event_btnStudentsActionPerformed
+    private void btnDocumentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDocumentsActionPerformed
+        if(listener != null) listener.onNavigate("generalDocumentPanel");
+        setSelectedBtnDesign(btns, btnDocuments);
+    }//GEN-LAST:event_btnDocumentsActionPerformed
+
+    private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
+        if(listener != null) listener.onNavigate("");
+        setSelectedBtnDesign(btns, btnReports);
+    }//GEN-LAST:event_btnReportsActionPerformed
+
+    private void btnAuditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAuditActionPerformed
+        if(listener != null) listener.onNavigate("generalAuditPanel");
+        setSelectedBtnDesign(btns, btnAudit);
+    }//GEN-LAST:event_btnAuditActionPerformed
 
     private void btnCourseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCourseActionPerformed
-        if(listener != null) listener.onNavigate("course");
+        if(listener != null) listener.onNavigate("generalCoursePanel");
+        setSelectedBtnDesign(btns, btnCourse);
     }//GEN-LAST:event_btnCourseActionPerformed
 
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        User.setCurrentUser(null); // for system hygene
+        Window ancestor = SwingUtilities.getWindowAncestor(this);
+        ancestor.dispose();
+        AuthMainFrame authFrame = new AuthMainFrame();
+        authFrame.setLocationRelativeTo(null);
+        authFrame.setVisible(true);
+    }//GEN-LAST:event_btnLogoutActionPerformed
+    
+    private void loadUserName() {
+        User currentUser = User.getCurrentUser();
+        if (currentUser != null) {
+            lblUserName.setText(currentUser.getFirstname() + " " + currentUser.getLastname());
+        }
+        else {
+            lblUserName.setText("Student Name");
+        }
+    }
+    
+    private void loadUserRole(){
+        User currentUser =  User.getCurrentUser();
+        if(currentUser != null){
+            lblRole.setText(currentUser.getRolename());
+        }
+        else{
+            lblRole.setText("User Admin");
+        }
+        
+    }
+    
+    private void init(){
+        pnlButtonContainer.putClientProperty(FlatClientProperties.STYLE, ""
+                + "arc: 14;"
+                + "background: #FFFFFF;");
+        
+        // icons
+        FlatSVGIcon iconDashBoard = new FlatSVGIcon("main/view/resources/icons/home.svg");
+        FlatSVGIcon iconRequest = new FlatSVGIcon("main/view/resources/icons/docsearch.svg");
+        FlatSVGIcon iconReports = new FlatSVGIcon("main/view/resources/icons/reports.svg");
+        FlatSVGIcon iconAudit = new FlatSVGIcon("main/view/resources/icons/audit.svg");
+        FlatSVGIcon iconDocuments = new FlatSVGIcon("main/view/resources/icons/documents.svg");
+        FlatSVGIcon iconCourse = new FlatSVGIcon("main/view/resources/icons/course.svg");
+        
+        // set icon for each button
+        btnDashBoard.setIcon(iconDashBoard);
+        btnRequest.setIcon(iconRequest);
+        btnReports.setIcon(iconReports);
+        btnAudit.setIcon(iconAudit);
+        btnDocuments.setIcon(iconDocuments);
+        btnCourse.setIcon(iconCourse);
+        
+        btns = initializeButtonList();
+        setBtnAlignment(btns);
+        setBtnDesign(btns);
+        
+        // log out
+        FlatSVGIcon iconExit = new FlatSVGIcon("main/view/resources/icons/exit.svg");
+        iconExit.setColorFilter(new FlatSVGIcon.ColorFilter(c -> new Color(0,153,51)));
+        btnLogout.setIcon(iconExit);
+        
+        setSelectedBtnDesign(btns, btnDashBoard);
+    }
+    
+    private List<JButton> initializeButtonList(){
+        List<JButton> btns = new ArrayList<>();
+        btns.add(btnDashBoard);
+        btns.add(btnRequest);
+        btns.add(btnReports);
+        btns.add(btnAudit);
+        btns.add(btnDocuments);
+        btns.add(btnCourse);
+        return btns;
+    }
+    
+    private void setBtnAlignment(List<JButton> btns){
+        for(JButton btn : btns){
+            btn.setHorizontalAlignment(SwingConstants.LEFT);
+        }
+    }
+    
+    private void setBtnDesign(List<JButton> btns){
+        for(JButton btn : btns){
+                btn.putClientProperty(FlatClientProperties.STYLE, ""
+            + "arc:14;"
+            + "background:#FFFFFF;"
+            + "foreground:#000000;"
+            + "focusWidth:0;"
+            + "borderWidth:0;"
+            + "innerFocusWidth:0;"
+            + "iconTextGap:8;"
+            + "margin:5,10,5,10;"
+            );
+        }
+    }
+    
+    private void setSelectedBtnDesign(List<JButton> btns, JButton selectedBtn){
+        for(JButton btn : btns){
+            btn.putClientProperty(FlatClientProperties.STYLE, ""
+                + "background:#FFFFFF;"
+                + "foreground:#000000;"
+                + "arc:20;"
+                + "focusWidth:0;"
+                + "borderWidth:0;"
+                + "innerFocusWidth:0;"
+            );
+            FlatSVGIcon icon = (FlatSVGIcon) btn.getIcon();
+            icon.setColorFilter(new FlatSVGIcon.ColorFilter(c -> Color.BLACK));
+            btn.setIcon(icon);
+        }
+       
+        selectedBtn.putClientProperty(FlatClientProperties.STYLE, ""
+            + "background:#009933;"
+            + "foreground:#FFFFFF;"
+            + "arc:14;"
+            + "focusWidth:0;"
+            + "borderWidth:0;"
+            + "innerFocusWidth:0;"
+        );
+        FlatSVGIcon selectedBtnIcon = (FlatSVGIcon) selectedBtn.getIcon();
+        selectedBtnIcon.setColorFilter(new FlatSVGIcon.ColorFilter(c -> Color.WHITE));
+        selectedBtn.setIcon(selectedBtnIcon);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAudit;
     private javax.swing.JButton btnCourse;
-    private javax.swing.JButton btnDashboard1;
+    private javax.swing.JButton btnDashBoard;
+    private javax.swing.JButton btnDocuments;
+    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnReports;
     private javax.swing.JButton btnRequest;
-    private javax.swing.JButton btnStudents;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel lblTitle1;
-    private javax.swing.JLabel lblTitle2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JLabel lblRole;
+    private javax.swing.JLabel lblUserName;
+    private javax.swing.JPanel pnlAdminContainer;
+    private javax.swing.JPanel pnlButtonContainer;
     // End of variables declaration//GEN-END:variables
 }

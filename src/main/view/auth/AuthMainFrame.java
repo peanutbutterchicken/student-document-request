@@ -5,22 +5,21 @@ import com.formdev.flatlaf.fonts.roboto.FlatRobotoFont;
 import java.awt.Font;
 import javax.swing.UIManager;
 
-import main.view.staff.*;
-import main.view.student.*;
-import main.view.accounting.*;
+import raven.popup.GlassPanePopup;
+import raven.toast.Notifications;
 
 public class AuthMainFrame extends javax.swing.JFrame {
     
     // auth panels
     private LogInPanel loginPanel;
     private SignUpPanel signupPanel;
-    private VerifyEmailPanel verifyEmailPanel;
-    private VerifySuccessPanel verifySuccessPanel;
 
     public AuthMainFrame() {
         initComponents();
         initPanels();
         setupNavigationListener();
+        GlassPanePopup.install(this);
+        Notifications.getInstance().setJFrame(this);
     }
 
     /**
@@ -48,13 +47,9 @@ public class AuthMainFrame extends javax.swing.JFrame {
         // auth panels
         loginPanel = new LogInPanel();
         signupPanel = new SignUpPanel();
-        verifyEmailPanel = new VerifyEmailPanel();
-        verifySuccessPanel = new VerifySuccessPanel();
         
         pnlMainContent.add(loginPanel, "login");
         pnlMainContent.add(signupPanel, "signup");
-        pnlMainContent.add(verifyEmailPanel, "verifyEmail");
-        pnlMainContent.add(verifySuccessPanel, "verifySuccess");
         
         showPanel("login"); // temporary panel to show, or testing purposes only
     }
@@ -63,9 +58,6 @@ public class AuthMainFrame extends javax.swing.JFrame {
         // auth panels
             loginPanel.setNavigationListener(destination -> showPanel(destination));
             signupPanel.setNavigationListener(destination -> showPanel(destination));
-            verifyEmailPanel.setNavigationListener(destination -> showPanel(destination));
-            verifySuccessPanel.setNavigationListener(destination -> showPanel(destination));
-    
     }
     
     private void showPanel(String name){

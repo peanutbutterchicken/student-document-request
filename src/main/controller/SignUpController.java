@@ -7,10 +7,6 @@ import java.util.Random;
 import main.models.User;
 import DAO.UserDAO;
 
-/**
- *
- * @author markj
- */
 public class SignUpController {
     
     UserDAO userDAO = new UserDAO();

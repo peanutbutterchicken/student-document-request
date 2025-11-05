@@ -2,14 +2,6 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group>
-            <file>file:/C:/Users/markj/OneDrive/Documents/NetBeansProjects/StudentDocumentRequest/src/DAO/UserDAO.java</file>
-            <file>file:/C:/Users/markj/OneDrive/Documents/NetBeansProjects/StudentDocumentRequest/src/main/models/RequestSummary.java</file>
-            <file>file:/C:/Users/markj/OneDrive/Documents/NetBeansProjects/StudentDocumentRequest/src/main/models/Request.java</file>
-            <file>file:/C:/Users/markj/OneDrive/Documents/NetBeansProjects/StudentDocumentRequest/src/main/controller/RequestController.java</file>
-            <file>file:/C:/Users/markj/OneDrive/Documents/NetBeansProjects/StudentDocumentRequest/src/DAO/RequestDAO.java</file>
-            <file>file:/C:/Users/markj/OneDrive/Documents/NetBeansProjects/StudentDocumentRequest/src/main/view/student/StudentRequestPanel.java</file>
-            <file>file:/C:/Users/markj/OneDrive/Documents/NetBeansProjects/StudentDocumentRequest/src/main/models/Document.java</file>
-        </group>
+        <group/>
     </open-files>
 </project-private>

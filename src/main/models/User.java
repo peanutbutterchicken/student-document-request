@@ -9,12 +9,15 @@ package main.models;
 public class User {
     private int ID;
     private int roleID = 4; // requester
-    private String firstname, lastname, middlename, email, password, passwordHash, OTP;
+    private String firstname, lastname, middlename, email, password, passwordHash, OTP, rolename;
+    private String status;
     
     public User(String email, String password){
         this.email = email;
         this.password = password;
     }
+    
+    public User(){}
     
     private static User currentUser;
     
@@ -95,4 +98,26 @@ public class User {
     public void setOTP(String OTP){
         this.OTP = OTP;
     }
+
+    public String getRolename() {
+        return rolename;
+    }
+
+    public void setRolename(String rolename) {
+        this.rolename = rolename;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    
+    @Override
+    public String toString() {
+        return lastname;  // this is what will show in the JComboBox
+    }
+    
 }
