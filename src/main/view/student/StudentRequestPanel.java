@@ -15,6 +15,7 @@ import java.awt.Color;
 import static java.awt.Frame.NORMAL;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 import main.controller.DocumentController;
@@ -220,7 +221,8 @@ public class StudentRequestPanel extends javax.swing.JPanel {
                 else if(status.equalsIgnoreCase("PAYMENT_SUBMITTED") || 
                         status.equalsIgnoreCase("PAYMENT_VERIFIED") ||
                         status.equalsIgnoreCase("PAYMENT_REJECTED") || 
-                        status.equalsIgnoreCase("PROCESSING_DOCUMENT")){
+                        status.equalsIgnoreCase("PROCESSING_DOCUMENT") || 
+                        status.equalsIgnoreCase("COMPLETED")){
                     loadViewRequestAndPaymentModal(req, requester, docs, payment);
                 }
                 else if(status.equalsIgnoreCase("RELEASED")){
@@ -457,14 +459,17 @@ public class StudentRequestPanel extends javax.swing.JPanel {
         String actions[] = new String[]{"Cancel", "Submit Request"};
         GlassPanePopup.showPopup(new SimplePopupBorder(studentNewRequestPanel, "New Request", actions, (pc, i) -> {
                 if(i==1){
-                    if(studentNewRequestPanel.validateNewRequestFields()) {
-//                      loadPaymentModal(studentNewRequestPanel.getSelectedDocuments(),studentNewRequestPanel.getSelectedPurpose().getType());
+                    String validatorResult = studentNewRequestPanel.validateContactAndId();
+                    if(studentNewRequestPanel.validateNewRequestFields() && validatorResult.equalsIgnoreCase("valid")) {
                         createNewRequest();
                         Notifications.getInstance().show(Notifications.Type.SUCCESS, Notifications.Location.TOP_CENTER, "Request Submitted Successfully!");
                         pc.closePopup();
                         
                         loadPaymentModalOfLatestRequest();
                         loadAllRequestSummary();
+                    }
+                    else if(!validatorResult.equalsIgnoreCase("valid")){
+                        JOptionPane.showMessageDialog(null, validatorResult, "PDM-SDRS", JOptionPane.WARNING_MESSAGE);
                     }
                     else {
                         Notifications.getInstance().show(Notifications.Type.WARNING, Notifications.Location.TOP_CENTER, "Please fill out all required fields before proceeding."

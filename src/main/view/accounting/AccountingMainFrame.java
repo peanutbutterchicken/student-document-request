@@ -4,6 +4,7 @@ package main.view.accounting;
 import main.view.general.GeneralAuditPanel;
 import main.view.general.GeneralCoursePanel;
 import main.view.general.GeneralDocumentPanel;
+import main.view.general.GeneralReportsPanel;
 import raven.popup.GlassPanePopup;
 import raven.toast.Notifications;
 
@@ -21,6 +22,7 @@ public class AccountingMainFrame extends javax.swing.JFrame {
     
     private AccountingDashBoardPanel accountingDashBoardPanel;
     private AccountingRequestPanel accountingRequestPanel;
+    private GeneralReportsPanel generalReportsPanel;
     private GeneralAuditPanel generalAuditPanel;
     private GeneralCoursePanel generalCoursePanel;
     private GeneralDocumentPanel generalDocumentPanel;
@@ -86,17 +88,19 @@ public class AccountingMainFrame extends javax.swing.JFrame {
     private void initPanels(){
         accountingDashBoardPanel = new AccountingDashBoardPanel();
         accountingRequestPanel =  new AccountingRequestPanel();
+        generalReportsPanel = new GeneralReportsPanel();
         generalAuditPanel = new GeneralAuditPanel();
         generalCoursePanel = new GeneralCoursePanel();
         generalDocumentPanel = new GeneralDocumentPanel();
         
+        pnlMainContent.add(generalReportsPanel, "generalReportsPanel");
         pnlMainContent.add(accountingDashBoardPanel, "accountingDashBoardPanel");
         pnlMainContent.add(accountingRequestPanel, "accountingRequestPanel");
         pnlMainContent.add(generalAuditPanel, "generalAuditPanel");
         pnlMainContent.add(generalDocumentPanel, "generalDocumentPanel");
         pnlMainContent.add(generalCoursePanel, "generalCoursePanel");
         
-        showPanel("adminSettingsPanel"); 
+        showPanel("accountingDashBoardPanel"); 
     }
     
     private void setupNavigationListener(){

@@ -13,15 +13,15 @@ import main.models.Request;
 
 
 public class AccountingPaymentVerificationPanel extends javax.swing.JPanel {
-    
-    public AccountingPaymentVerificationPanel(Request req) {
-        initComponents();
-        init();
-        initRequest(req);
-    }
-    
     List<Document> selectedDocs;
     private String selectedAction = "";
+    
+    public AccountingPaymentVerificationPanel(Request req, List<Document> docs) {
+        initComponents();
+        init();
+        initRequest(req, docs);
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -42,13 +42,15 @@ public class AccountingPaymentVerificationPanel extends javax.swing.JPanel {
         jLabel6 = new javax.swing.JLabel();
         jSeparator2 = new javax.swing.JSeparator();
         jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        lblTotalAmount = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         btnView = new javax.swing.JButton();
         lblMode = new javax.swing.JLabel();
         lblRequestID = new javax.swing.JLabel();
         lblPurpose = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
         jSeparator3 = new javax.swing.JSeparator();
@@ -123,9 +125,9 @@ public class AccountingPaymentVerificationPanel extends javax.swing.JPanel {
         jLabel7.setText("Mode of Delivery:");
         jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, -1, -1));
 
-        jLabel8.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        jLabel8.setText("Request ID:");
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, -1, -1));
+        lblTotalAmount.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        lblTotalAmount.setText("000,000.00");
+        jPanel2.add(lblTotalAmount, new org.netbeans.lib.awtextra.AbsoluteConstraints(321, 40, 70, -1));
 
         jLabel9.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
         jLabel9.setText("Purpose:");
@@ -154,6 +156,14 @@ public class AccountingPaymentVerificationPanel extends javax.swing.JPanel {
         lblPurpose.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
         lblPurpose.setText("Purpose");
         jPanel2.add(lblPurpose, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 60, -1, -1));
+
+        jLabel13.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel13.setText("Request ID:");
+        jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, -1, -1));
+
+        jLabel14.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel14.setText("Total Amount:");
+        jPanel2.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 40, -1, -1));
 
         jPanel4.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 420, 130));
 
@@ -248,7 +258,12 @@ public class AccountingPaymentVerificationPanel extends javax.swing.JPanel {
         setSelectedAccountingAction("rejected");
     }//GEN-LAST:event_btnRejectActionPerformed
     
-    private void initRequest(Request req){
+    private void initRequest(Request req, List<Document> docs){
+        double totalAmount = 0;
+        for(Document doc : docs){
+            totalAmount += doc.getPrice()*doc.getQuantity();
+        }
+        lblTotalAmount.setText(String.valueOf(totalAmount));
         lblStudentNo.setText(req.getStudentNo());
         lblCourse.setText(req.getCourseName());
         lblStudentStatus.setText(req.getStudentStatus());
@@ -370,6 +385,8 @@ public class AccountingPaymentVerificationPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
@@ -378,7 +395,6 @@ public class AccountingPaymentVerificationPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
@@ -397,5 +413,6 @@ public class AccountingPaymentVerificationPanel extends javax.swing.JPanel {
     private javax.swing.JLabel lblRequestID;
     private javax.swing.JLabel lblStudentNo;
     private javax.swing.JLabel lblStudentStatus;
+    private javax.swing.JLabel lblTotalAmount;
     // End of variables declaration//GEN-END:variables
 }

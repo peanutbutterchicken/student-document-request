@@ -20,8 +20,8 @@ public class GeneralAddCoursePanel extends javax.swing.JPanel {
 
         jLabel4.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
         jLabel4.setText("Course name:");
-        add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, 90, 20));
-        add(txtNewCourse, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 340, 30));
+        add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 90, 20));
+        add(txtNewCourse, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, 340, 30));
     }// </editor-fold>//GEN-END:initComponents
 
     public Course getNewCourse(){

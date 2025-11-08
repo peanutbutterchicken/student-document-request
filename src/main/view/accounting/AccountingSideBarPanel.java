@@ -190,7 +190,7 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnDocumentsActionPerformed
 
     private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
-        if(listener != null) listener.onNavigate("");
+        if(listener != null) listener.onNavigate("generalReportsPanel");
         setSelectedBtnDesign(btns, btnReports);
     }//GEN-LAST:event_btnReportsActionPerformed
 

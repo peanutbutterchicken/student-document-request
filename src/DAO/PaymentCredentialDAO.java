@@ -21,7 +21,8 @@ public class PaymentCredentialDAO {
             ResultSet rs = stmt.executeQuery();
             while(rs.next()){
                 cred.setAccountName(rs.getString("account_name"));
-                cred.setGcashNumber(rs.getString("gcash_number")); // to-do: change 'gcash' into 'account'
+                cred.setGcashNumber(rs.getString("account_number"));
+                cred.setPaymentMethod(rs.getString("payment_method"));
             }
         }
         catch(SQLException e){
@@ -31,8 +32,8 @@ public class PaymentCredentialDAO {
         return cred;
     } 
     
-    public boolean setPaymentCredentials(String accountName, String accountNumber){
-        String sql = "UPDATE payment_credential SET account_name = ?, gcash_number = ? WHERE id = 1";
+    public boolean setPaymentCredentials(String accountName, String accountNumber, String paymentMethod){
+        String sql = "UPDATE payment_credential SET account_name = ?, account_number = ?, payment_method = ? WHERE id = 1";
         
         try(
             Connection conn = ConnectionProvider.createConnection();
@@ -40,6 +41,7 @@ public class PaymentCredentialDAO {
         ){
             stmt.setString(1, accountName);
             stmt.setString(2, accountNumber);
+            stmt.setString(3, paymentMethod);
                         
             int rowsAffected = stmt.executeUpdate();
             return rowsAffected > 0;

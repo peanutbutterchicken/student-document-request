@@ -1,0 +1,28 @@
+
+package main.models;
+
+public class CourseStatus {
+    private int id;
+    private String type;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+    
+    @Override
+    public String toString() {
+        return type;  // this is what will show in the JComboBox
+    }
+}

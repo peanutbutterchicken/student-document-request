@@ -85,7 +85,7 @@ public class PaymentDAO {
         String sql = "SELECT SUM(p.amount) AS total_revenue "
                    + "FROM payment_info p "
                    + "JOIN request r ON p.request_id = r.id "
-                   + "WHERE DATE(p.date_paid) BETWEEN ? AND ? "
+                   + "WHERE DATE(p.verified_at) BETWEEN ? AND ? " // verified payment lang dapat
                    + "AND r.request_status_id IN (3, 5, 6, 7, 8)";
 
         try (

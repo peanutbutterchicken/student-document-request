@@ -292,7 +292,7 @@ public class AccountingDashBoardPanel extends javax.swing.JPanel {
             Notifications.getInstance().show(Notifications.Type.WARNING, Notifications.Location.TOP_CENTER, "Set-up your Payment Credentials!");
             return;
         }
-        SetupPaymentCredential modal = new SetupPaymentCredential(paymentcred.getAccountName(), paymentcred.getGcashNumber());
+        SetupPaymentCredential modal = new SetupPaymentCredential(paymentcred.getAccountName(), paymentcred.getGcashNumber(), paymentcred.getPaymentMethod());
         DefaultOption option = new DefaultOption(){
             @Override
             public boolean closeWhenClickOutside(){
@@ -303,7 +303,7 @@ public class AccountingDashBoardPanel extends javax.swing.JPanel {
         GlassPanePopup.showPopup(new SimplePopupBorder(modal, "Set-up Payment Credentials", actions, (pc, i) -> {
                 if(i==1){
                         paymentCredentialDAO = new PaymentCredentialDAO();
-                        if(paymentCredentialDAO.setPaymentCredentials(modal.getTxtAccName(), modal.getTxtAccNum())){
+                        if(paymentCredentialDAO.setPaymentCredentials(modal.getTxtAccName(), modal.getTxtAccNum(), modal.getTxtPaymentMethod())){
                             Notifications.getInstance().show(Notifications.Type.SUCCESS, Notifications.Location.TOP_CENTER, "Edit Success!");
                             pc.closePopup();
                             initPaymentCredentials();

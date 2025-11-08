@@ -5,6 +5,8 @@ package main.models;
 public class Course {
     private int ID;
     private String name;
+    private int courseStatusId;
+    private String courseStatus;
 
     public int getID() {
         return ID;
@@ -20,6 +22,22 @@ public class Course {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public int getCourseStatusId() {
+        return courseStatusId;
+    }
+
+    public void setCourseStatusId(int courseStatusId) {
+        this.courseStatusId = courseStatusId;
+    }
+
+    public String getCourseStatus() {
+        return courseStatus;
+    }
+
+    public void setCourseStatus(String courseStatus) {
+        this.courseStatus = courseStatus;
     }
     
    @Override

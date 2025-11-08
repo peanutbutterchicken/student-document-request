@@ -50,8 +50,6 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         jLabel14 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
         btnEditSystemEmailCredetial = new javax.swing.JButton();
         lblAppPassword = new javax.swing.JLabel();
         lblProvider = new javax.swing.JLabel();
@@ -59,15 +57,6 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         jLabel18 = new javax.swing.JLabel();
         jLabel19 = new javax.swing.JLabel();
         lblEmail = new javax.swing.JLabel();
-        jPanel7 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
-        jPanel8 = new javax.swing.JPanel();
-        jLabel7 = new javax.swing.JLabel();
-        jButton3 = new javax.swing.JButton();
-        lblPurpose1 = new javax.swing.JLabel();
-        lblPurpose2 = new javax.swing.JLabel();
-        lblPurpose3 = new javax.swing.JLabel();
-        lblPurpose4 = new javax.swing.JLabel();
         jPanel9 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         btnPaymentCredential = new javax.swing.JButton();
@@ -75,17 +64,11 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         lblAccNum = new javax.swing.JLabel();
         lblAccName = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        lblPaymentMethod = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
         jLabel9 = new javax.swing.JLabel();
         jButton6 = new javax.swing.JButton();
-        jPanel11 = new javax.swing.JPanel();
-        jLabel10 = new javax.swing.JLabel();
-        jPanel12 = new javax.swing.JPanel();
-        jLabel11 = new javax.swing.JLabel();
-        jButton7 = new javax.swing.JButton();
-        lblStudentStatus1 = new javax.swing.JLabel();
-        lblStudentStatus2 = new javax.swing.JLabel();
-        lblStudentStatus3 = new javax.swing.JLabel();
         jPanel13 = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
         jPanel14 = new javax.swing.JPanel();
@@ -152,15 +135,6 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         jLabel4.setText("System Email Service");
         jPanel5.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel5.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
-        jLabel5.setText("Mode of Delivery");
-        jPanel6.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
-
-        jPanel5.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 80, 190, 180));
-
         btnEditSystemEmailCredetial.setBackground(new java.awt.Color(0, 153, 51));
         btnEditSystemEmailCredetial.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
         btnEditSystemEmailCredetial.setForeground(new java.awt.Color(255, 255, 255));
@@ -196,47 +170,7 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         lblEmail.setText("Sample@gmail.com");
         jPanel5.add(lblEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, 150, 20));
 
-        add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 80, 190, 180));
-
-        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel6.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
-        jLabel6.setText("Purpose");
-        jPanel7.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
-
-        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel7.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
-        jLabel7.setText("Mode of Delivery");
-        jPanel8.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
-
-        jPanel7.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 80, 190, 180));
-
-        jButton3.setBackground(new java.awt.Color(0, 153, 51));
-        jButton3.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setText("Edit");
-        jPanel7.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 140, 70, 30));
-
-        lblPurpose1.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        lblPurpose1.setText("Purpose 1");
-        jPanel7.add(lblPurpose1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, -1, -1));
-
-        lblPurpose2.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        lblPurpose2.setText("Purpose 2");
-        jPanel7.add(lblPurpose2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, -1, -1));
-
-        lblPurpose3.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        lblPurpose3.setText("Purpose 3");
-        jPanel7.add(lblPurpose3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, -1, -1));
-
-        lblPurpose4.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        lblPurpose4.setText("Purpose 4");
-        jPanel7.add(lblPurpose4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, -1, -1));
-
-        add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 80, 190, 180));
+        add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 80, 390, 180));
 
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
         jPanel9.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -257,7 +191,7 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         jPanel9.add(btnPaymentCredential, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 140, 70, 30));
 
         jLabel15.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
-        jLabel15.setText("- Account number:");
+        jLabel15.setText("Account number:");
         jPanel9.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, -1, -1));
 
         lblAccNum.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
@@ -269,10 +203,18 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         jPanel9.add(lblAccName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, -1, -1));
 
         jLabel17.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
-        jLabel17.setText("- Account name");
-        jPanel9.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, -1, -1));
+        jLabel17.setText("Payment Method:");
+        jPanel9.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 40, -1, -1));
 
-        add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 190, 180));
+        jLabel20.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        jLabel20.setText("Account name:");
+        jPanel9.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 40, -1, -1));
+
+        lblPaymentMethod.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        lblPaymentMethod.setText("Account name");
+        jPanel9.add(lblPaymentMethod, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 60, -1, -1));
+
+        add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 390, 180));
 
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
         jPanel10.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -288,42 +230,6 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         jPanel10.add(jButton6, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 270, 70, 30));
 
         add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 390, 310));
-
-        jPanel11.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel11.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel10.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
-        jLabel10.setText("Student Status");
-        jPanel11.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
-
-        jPanel12.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel12.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel11.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
-        jLabel11.setText("Mode of Delivery");
-        jPanel12.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
-
-        jPanel11.add(jPanel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 80, 190, 180));
-
-        jButton7.setBackground(new java.awt.Color(0, 153, 51));
-        jButton7.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
-        jButton7.setForeground(new java.awt.Color(255, 255, 255));
-        jButton7.setText("Edit");
-        jPanel11.add(jButton7, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 140, 70, 30));
-
-        lblStudentStatus1.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        lblStudentStatus1.setText("Status 1");
-        jPanel11.add(lblStudentStatus1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, -1, -1));
-
-        lblStudentStatus2.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        lblStudentStatus2.setText("Status 1");
-        jPanel11.add(lblStudentStatus2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, -1, -1));
-
-        lblStudentStatus3.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        lblStudentStatus3.setText("Status 1");
-        jPanel11.add(lblStudentStatus3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, -1, -1));
-
-        add(jPanel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 80, 190, 180));
 
         jPanel13.setBackground(new java.awt.Color(255, 255, 255));
         jPanel13.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -381,6 +287,7 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         if(paymentcred != null){
             lblAccName.setText(paymentcred.getAccountName());
             lblAccNum.setText(paymentcred.getGcashNumber());
+            lblPaymentMethod.setText(paymentcred.getPaymentMethod());
         }
         else {
             lblAccName.setText("(No account name set)");
@@ -394,7 +301,7 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
             Notifications.getInstance().show(Notifications.Type.WARNING, Notifications.Location.TOP_CENTER, "Set-up your Payment Credentials!");
             return;
         }
-        SetupPaymentCredential modal = new SetupPaymentCredential(paymentcred.getAccountName(), paymentcred.getGcashNumber());
+        SetupPaymentCredential modal = new SetupPaymentCredential(paymentcred.getAccountName(), paymentcred.getGcashNumber(), paymentcred.getPaymentMethod());
         DefaultOption option = new DefaultOption(){
             @Override
             public boolean closeWhenClickOutside(){
@@ -405,7 +312,7 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
         GlassPanePopup.showPopup(new SimplePopupBorder(modal, "Set-up Payment Credentials", actions, (pc, i) -> {
                 if(i==1){
                         paymentdao = new PaymentCredentialDAO();
-                        if(paymentdao.setPaymentCredentials(modal.getTxtAccName(), modal.getTxtAccNum())){
+                        if(paymentdao.setPaymentCredentials(modal.getTxtAccName(), modal.getTxtAccNum(), modal.getTxtPaymentMethod())){
                             Notifications.getInstance().show(Notifications.Type.SUCCESS, Notifications.Location.TOP_CENTER, "Edit Success!");
                             pc.closePopup();
                             initPaymentCredentials();
@@ -476,14 +383,10 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
     private javax.swing.JButton btnEditSystemEmailCredetial;
     private javax.swing.JButton btnPaymentCredential;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton6;
-    private javax.swing.JButton jButton7;
     private javax.swing.JButton jButton8;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
@@ -493,38 +396,25 @@ public class AdminSettingsPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
-    private javax.swing.JPanel jPanel11;
-    private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel13;
     private javax.swing.JPanel jPanel14;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JLabel lblAccName;
     private javax.swing.JLabel lblAccNum;
     private javax.swing.JLabel lblAppPassword;
     private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblPaymentMethod;
     private javax.swing.JLabel lblProvider;
-    private javax.swing.JLabel lblPurpose1;
-    private javax.swing.JLabel lblPurpose2;
-    private javax.swing.JLabel lblPurpose3;
-    private javax.swing.JLabel lblPurpose4;
-    private javax.swing.JLabel lblStudentStatus1;
-    private javax.swing.JLabel lblStudentStatus2;
-    private javax.swing.JLabel lblStudentStatus3;
     // End of variables declaration//GEN-END:variables
 }

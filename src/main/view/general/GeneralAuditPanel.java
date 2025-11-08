@@ -69,7 +69,7 @@ public class GeneralAuditPanel extends javax.swing.JPanel {
             jTable1.getColumnModel().getColumn(1).setMaxWidth(40);
         }
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 790, 440));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 790, 480));
 
         jSeparator1.setAlignmentX(0.0F);
         jSeparator1.setAlignmentY(0.0F);

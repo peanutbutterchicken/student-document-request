@@ -7,6 +7,8 @@ import DAO.ModeOfDeliveryDAO;
 import DAO.PurposeDAO;
 import DAO.StudentStatusDAO;
 import java.util.List;
+import java.util.regex.Pattern;
+import javax.swing.JTextField;
 import main.models.Course;
 import main.models.Document;
 import main.models.ModeOfDelivery;
@@ -277,7 +279,7 @@ public class StudentNewRequestPanel extends javax.swing.JPanel {
     
     private void loadDocuments(){
         DocumentDAO documentDAO = new DocumentDAO();
-        allDocuments = documentDAO.getAllDocuments();
+        allDocuments = documentDAO.getAvailableDocuments();
         
         comboBoxMultiSelection.removeAllItems();
         for(Document doc: allDocuments){
@@ -291,7 +293,7 @@ public class StudentNewRequestPanel extends javax.swing.JPanel {
     
     private void loadCourses(){
         CourseDAO courseDAO = new CourseDAO();
-        List<Course> courses = courseDAO.getAllCourse();
+        List<Course> courses = courseDAO.getAvailableCourse();
         
         cmbCourse.removeAllItems();
         for(Course course : courses){
@@ -384,19 +386,49 @@ public class StudentNewRequestPanel extends javax.swing.JPanel {
         getSelectedModeOfDeliveryID() <= 0) {
         return false;
     }
+        // Check if at least one document is selected
 
-    // Check if at least one document is selected
-    if(getSelectedDocuments() == null ||
-        getSelectedDocuments().isEmpty()) {
-        return false;
+    return !(getSelectedDocuments() == null ||
+            getSelectedDocuments().isEmpty());
     }
-
-    return true;
-}
+    public String validateContactAndId(){
+        
+        if(!isValidPhoneNumber(txtContactNo) && !txtContactNo.getText().isEmpty()){
+        return "Invalid contact number. It should start with 0 and have 10 digits (e.g. 09123456789)";
+        }
     
+        if(!isValidStudentID(txtStudentNo) && !txtStudentNo.getText().isEmpty()){
+            return "Invalid student ID. It should be in the format: PDM-YYYY-DDDD (e.g., PDM-20XX-123456)";
+        }
+        return "valid";
+    }
+    
+    public static boolean isValidPhoneNumber(JTextField textField) {
+        String phoneRegex = "^(\\+63|0)9\\d{9}$";
+        String input = textField.getText().trim();
+        
+        if (input.isEmpty()) {
+            return false;
+        }
+        
+        // Remove spaces and hyphens for validation
+        String cleanInput = input.replaceAll("[\\s-]", "");
+        
+        return Pattern.matches(phoneRegex, cleanInput);
+    }
+    
+    public static boolean isValidStudentID(JTextField textField) {
+        String studentIDRegex = "^PDM-\\d{4}-\\d{6}$";
+        String input = textField.getText().trim();
+        
+        if (input.isEmpty()) {
+            return false;
+        }
+        
+        return Pattern.matches(studentIDRegex, input);
+    }
     
     // getter
-    
     public String getTxtAddOfSchLastAttended1() {
         return txtAddOfSchLastAttended1.getText();
     }

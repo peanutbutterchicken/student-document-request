@@ -6,6 +6,8 @@ public class Document {
     private String name;
     private String description;
     private int price;
+    private String status;
+    private int statusId;
     
     private int quantity = 1; // to-do: rn min of 1 document per type
 
@@ -51,6 +53,22 @@ public class Document {
 
     public void setPrice(int price) {
         this.price = price;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public int getStatusId() {
+        return statusId;
+    }
+
+    public void setStatusId(int statusId) {
+        this.statusId = statusId;
     }
 
     

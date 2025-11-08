@@ -53,7 +53,6 @@ public class AccountingRequestPanel extends javax.swing.JPanel {
         btnRefreshList = new util.ButtonAction();
         jtxtSearch = new javax.swing.JTextField();
         btnOpen = new util.ButtonAction();
-        jPanel1 = new javax.swing.JPanel();
 
         setBackground(new java.awt.Color(245, 245, 245));
         setPreferredSize(new java.awt.Dimension(830, 600));
@@ -101,7 +100,7 @@ public class AccountingRequestPanel extends javax.swing.JPanel {
             jTable1.getColumnModel().getColumn(6).setMaxWidth(125);
         }
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 790, 270));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 790, 490));
 
         jSeparator1.setAlignmentX(0.0F);
         jSeparator1.setAlignmentY(0.0F);
@@ -136,11 +135,7 @@ public class AccountingRequestPanel extends javax.swing.JPanel {
         });
         jPanel3.add(btnOpen, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, -1, 30));
 
-        add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 790, 360));
-
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 390, 790, 140));
+        add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 790, 540));
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRefreshListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshListActionPerformed
@@ -288,7 +283,7 @@ public class AccountingRequestPanel extends javax.swing.JPanel {
     }
     
    private void loadPaymentVerification(Request req, List<Document> docs, Payment payment, String requesterFullname){
-        accountingPaymentVerificationPanel = new AccountingPaymentVerificationPanel(req);
+        accountingPaymentVerificationPanel = new AccountingPaymentVerificationPanel(req, docs);
         accountingPaymentVerificationPanel.setTxtDocRequested(docs);
         accountingPaymentVerificationPanel.setPaymentDetails(payment);
         accountingPaymentVerificationPanel.setRequesterFullname(requesterFullname);
@@ -336,7 +331,6 @@ public class AccountingRequestPanel extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private util.ButtonAction btnOpen;
     private util.ButtonAction btnRefreshList;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;

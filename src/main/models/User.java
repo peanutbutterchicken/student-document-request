@@ -11,6 +11,7 @@ public class User {
     private int roleID = 4; // requester
     private String firstname, lastname, middlename, email, password, passwordHash, OTP, rolename;
     private String status;
+    private int statusId;
     
     public User(String email, String password){
         this.email = email;
@@ -113,6 +114,14 @@ public class User {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public int getStatusId() {
+        return statusId;
+    }
+
+    public void setStatusId(int statusId) {
+        this.statusId = statusId;
     }
     
     @Override

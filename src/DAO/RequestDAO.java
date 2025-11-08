@@ -290,23 +290,49 @@ public class RequestDAO {
         return summaries;
     }
     
-    public boolean updateRequestStatus(int requestStatusId, int requestId){
-        String sql = "UPDATE request SET request_status_id = ?, updated_at = NOW() WHERE id = ?";
-        
-        try(
-            Connection conn = ConnectionProvider.createConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            ){
-            stmt.setInt(1, requestStatusId);
-            stmt.setInt(2, requestId);
-            
-            int rowsAffected = stmt.executeUpdate();
-            return rowsAffected > 0;
-        }
-        catch(SQLException e){
+    public boolean updateRequestStatus(int requestStatusId, int requestId) {
+        final String sql1 = "UPDATE request SET request_status_id = ?, updated_at = NOW() WHERE id = ?";
+        final String sql2 = "UPDATE payment_info SET verified_by = ?, verified_at = NOW() WHERE request_id = ?"; 
+
+        Connection conn = null;
+        boolean success = false;
+
+        try {
+            conn = ConnectionProvider.createConnection();
+            conn.setAutoCommit(false); 
+
+            try (PreparedStatement stmt1 = conn.prepareStatement(sql1);
+                 PreparedStatement stmt2 = conn.prepareStatement(sql2)) {
+
+                stmt1.setInt(1, requestStatusId);
+                stmt1.setInt(2, requestId);
+                int rows1 = stmt1.executeUpdate();
+
+                int currentUserId = User.getCurrentUser().getId();
+                stmt2.setInt(1, currentUserId);
+                stmt2.setInt(2, requestId); 
+                int rows2 = stmt2.executeUpdate();
+
+                if (rows1 > 0 && rows2 > 0) {
+                    conn.commit();
+                    success = true;
+                } else {
+                    conn.rollback();
+                }
+            }
+        } catch (SQLException e) {
             e.printStackTrace();
+            if (conn != null) {
+                try { conn.rollback(); } catch (SQLException rollbackEx) { /* ignored */ }
+            }
+            success = false;
+        } finally {
+            if (conn != null) {
+                try { conn.setAutoCommit(true); } catch (SQLException ignore) {}
+                try { conn.close(); } catch (SQLException ignore) {}
+            }
         }
-        return false;
+        return success;
     }
    
     public Request getLatestRequest() {
@@ -573,7 +599,7 @@ public class RequestDAO {
     
     public int getCompletedRequestNo(){
         int comp = 0;
-        String sql = "SELECT COUNT(*) AS total FROM request WHERE user_id = ? AND request_status_id IN (8)";
+        String sql = "SELECT COUNT(*) AS total FROM request WHERE user_id = ?  AND request_status_id IN (8)";
         
         try(
             Connection conn = ConnectionProvider.createConnection();
@@ -591,6 +617,43 @@ public class RequestDAO {
             e.printStackTrace();
         }
         return comp;
+    }
+    public int getMyTotalCompletedRequestToday(){
+        int total = 0;
+        String sql = "SELECT COUNT(*) AS total FROM request_history WHERE changed_by = ? AND DATE(created_at) = CURDATE()AND request_status_id = 7 "; // query released documents for staff clarity. instead of completed request
+                try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)
+        ){
+            stmt.setInt(1, User.getCurrentUser().getId());
+            try(ResultSet rs = stmt.executeQuery()){
+                if(rs.next()){
+                    total = rs.getInt("total");
+                }
+            }
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        return total;
+    }
+    public int getTotalCompletedRequestToday(){
+        int total = 0;
+        String sql = "SELECT COUNT(*) AS total FROM request WHERE DATE(updated_at) = CURDATE() AND request_status_id IN (7,8) ";
+                try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)
+        ){
+            try(ResultSet rs = stmt.executeQuery()){
+                if(rs.next()){
+                    total = rs.getInt("total");
+                }
+            }
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        return total;
     }
     
     public int getRejectedRequest(){
@@ -703,50 +766,99 @@ public class RequestDAO {
         return 0;
     }
     
-    public List<RequestSummary> getAllRequestSummaryFiltered(String fromDate, String toDate, Integer roleId, Integer userId) {
+//    public List<RequestSummary> getAllRequestSummaryFiltered(String fromDate, String toDate, Integer roleId, Integer userId) {
+//        List<RequestSummary> summaries = new ArrayList<>();
+//
+//        StringBuilder sql = new StringBuilder(
+//            "SELECT "
+//            + "r.id, "
+//            + "r.student_no, "
+//            + "c.name AS course_name, "
+//            + "GROUP_CONCAT(CONCAT(d.type, ' (', rd.quantity, ')') SEPARATOR ', ') AS requested_documents, "
+//            + "m.type AS mode_type, "
+//            + "r.created_at, "
+//            + "rs.type AS request_status "
+//            + "FROM request r "
+//            + "JOIN user u ON r.user_id = u.id "
+//            + "JOIN role ro ON u.role_id = ro.id "
+//            + "JOIN course c ON r.course_id = c.id "
+//            + "JOIN requested_document rd ON rd.request_id = r.id "
+//            + "JOIN document d ON rd.document_id = d.id "
+//            + "JOIN mode_of_delivery m ON r.mode_of_delivery_id = m.id "
+//            + "JOIN request_status rs ON r.request_status_id = rs.id "
+//            + "WHERE DATE(r.created_at) BETWEEN ? AND ? "
+//            + "AND r.request_status_id NOT IN (1, 2, 4) "
+//        );
+//
+//        if (roleId != null) {
+//            sql.append("AND u.role_id = ? ");
+//        }
+//        if (userId != null) {
+//            sql.append("AND u.id = ? ");
+//        }
+//
+//        sql.append("GROUP BY r.id, r.student_no, c.name, m.type, r.created_at, rs.type ")
+//           .append("ORDER BY r.created_at ASC;");
+//
+//        try (
+//            Connection conn = ConnectionProvider.createConnection();
+//            PreparedStatement stmt = conn.prepareStatement(sql.toString())
+//        ) {
+//            int index = 1;
+//            stmt.setString(index++, fromDate);
+//            stmt.setString(index++, toDate);
+//
+//            if (roleId != null) stmt.setInt(index++, roleId);
+//            if (userId != null) stmt.setInt(index++, userId);
+//
+//            try (ResultSet rs = stmt.executeQuery()) {
+//                while (rs.next()) {
+//                    summaries.add(new RequestSummary(
+//                        rs.getInt("id"),
+//                        rs.getString("student_no"),
+//                        rs.getString("course_name"),
+//                        rs.getString("requested_documents"),
+//                        rs.getString("mode_type"),
+//                        rs.getString("created_at"),
+//                        rs.getString("request_status")
+//                    ));
+//                }
+//            }
+//        } catch (SQLException e) {
+//            e.printStackTrace();
+//        }
+//        return summaries;
+//    }
+    public List<RequestSummary> getAllRequestSummaryFiltered(String fromDate, String toDate) {
         List<RequestSummary> summaries = new ArrayList<>();
 
-        StringBuilder sql = new StringBuilder(
-            "SELECT "
-            + "r.id, "
-            + "r.student_no, "
-            + "c.name AS course_name, "
-            + "GROUP_CONCAT(CONCAT(d.type, ' (', rd.quantity, ')') SEPARATOR ', ') AS requested_documents, "
-            + "m.type AS mode_type, "
-            + "r.created_at, "
-            + "rs.type AS request_status "
-            + "FROM request r "
-            + "JOIN user u ON r.user_id = u.id "
-            + "JOIN role ro ON u.role_id = ro.id "
-            + "JOIN course c ON r.course_id = c.id "
-            + "JOIN requested_document rd ON rd.request_id = r.id "
-            + "JOIN document d ON rd.document_id = d.id "
-            + "JOIN mode_of_delivery m ON r.mode_of_delivery_id = m.id "
-            + "JOIN request_status rs ON r.request_status_id = rs.id "
-            + "WHERE DATE(r.created_at) BETWEEN ? AND ? "
-            + "AND r.request_status_id NOT IN (1, 2, 4) "
-        );
-
-        if (roleId != null) {
-            sql.append("AND u.role_id = ? ");
-        }
-        if (userId != null) {
-            sql.append("AND u.id = ? ");
-        }
-
-        sql.append("GROUP BY r.id, r.student_no, c.name, m.type, r.created_at, rs.type ")
-           .append("ORDER BY r.created_at ASC;");
+        String sql =
+            "SELECT " +
+            "r.id, " +
+            "r.student_no, " +
+            "c.name AS course_name, " +
+            "GROUP_CONCAT(CONCAT(d.type, ' (', rd.quantity, ')') SEPARATOR ', ') AS requested_documents, " +
+            "m.type AS mode_type, " +
+            "r.created_at, " +
+            "rs.type AS request_status " +
+            "FROM request r " +
+            "JOIN user u ON r.user_id = u.id " +
+            "JOIN course c ON r.course_id = c.id " +
+            "JOIN requested_document rd ON rd.request_id = r.id " +
+            "JOIN document d ON rd.document_id = d.id " +
+            "JOIN mode_of_delivery m ON r.mode_of_delivery_id = m.id " +
+            "JOIN request_status rs ON r.request_status_id = rs.id " +
+            "WHERE DATE(r.updated_at) BETWEEN ? AND ? " +
+            "AND r.request_status_id NOT IN (1, 2, 4) " +
+            "GROUP BY r.id, r.student_no, c.name, m.type, r.created_at, rs.type " +
+            "ORDER BY r.created_at ASC;";
 
         try (
             Connection conn = ConnectionProvider.createConnection();
-            PreparedStatement stmt = conn.prepareStatement(sql.toString())
+            PreparedStatement stmt = conn.prepareStatement(sql)
         ) {
-            int index = 1;
-            stmt.setString(index++, fromDate);
-            stmt.setString(index++, toDate);
-
-            if (roleId != null) stmt.setInt(index++, roleId);
-            if (userId != null) stmt.setInt(index++, userId);
+            stmt.setString(1, fromDate);
+            stmt.setString(2, toDate);
 
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -764,6 +876,7 @@ public class RequestDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+
         return summaries;
     }
 }

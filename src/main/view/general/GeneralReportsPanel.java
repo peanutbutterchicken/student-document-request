@@ -4,31 +4,28 @@ package main.view.general;
 import DAO.CourseDAO;
 import DAO.PaymentDAO;
 import DAO.RequestDAO;
-import DAO.RoleDAO;
-import DAO.UserDAO;
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.extras.FlatSVGIcon;
-import static java.awt.Frame.NORMAL;
 import java.text.DecimalFormat;
-import java.time.LocalDate;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.AbstractMap;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import javax.swing.table.DefaultTableModel;
 import main.controller.SignUpController;
 import main.models.Course;
-import main.models.Request;
 import main.models.RequestSummary;
-import main.models.Role;
-import main.models.User;
 import main.view.general.cards.GeneralAddCoursePanel;
 import main.view.general.cards.GeneralEditCoursePanel;
 import raven.popup.DefaultOption;
 import raven.popup.GlassPanePopup;
 import raven.popup.component.SimplePopupBorder;
 import raven.toast.Notifications;
-import util.CheckBoxTableHeaderRenderer;
 import util.TableHeaderAlignment;
 
 
@@ -45,7 +42,8 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
         initComponents();
         init();
         initDatePicker();
-        loadRoles();
+        initPanelRadius();
+//        loadRoles();
     }
 
     @SuppressWarnings("unchecked")
@@ -54,44 +52,41 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
 
         datePicker = new raven.datetime.component.date.DatePicker();
         datePicker1 = new raven.datetime.component.date.DatePicker();
-        jPanel3 = new javax.swing.JPanel();
+        pnl5 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jSeparator1 = new javax.swing.JSeparator();
-        jPanel1 = new javax.swing.JPanel();
+        pnl4 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         txtToDate = new javax.swing.JFormattedTextField();
-        jLabel4 = new javax.swing.JLabel();
         txtFromDate = new javax.swing.JFormattedTextField();
-        cmbUser = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
-        cmbRole = new javax.swing.JComboBox<>();
-        jLabel7 = new javax.swing.JLabel();
         btnViewReport = new util.ButtonAction();
         jLabel1 = new javax.swing.JLabel();
-        jPanel4 = new javax.swing.JPanel();
+        pnl1 = new javax.swing.JPanel();
         lblTotalRequests = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
-        jLabel13 = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
+        lineChartPanel = new main.view.general.cards.LineChartPanel();
+        pnl3 = new javax.swing.JPanel();
         jLabel11 = new javax.swing.JLabel();
         lblTotalRevenue = new javax.swing.JLabel();
-        jPanel7 = new javax.swing.JPanel();
+        pnl2 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
         lblCompletedRequests = new javax.swing.JLabel();
         jPanel8 = new javax.swing.JPanel();
         pieChartPanel = new main.view.general.cards.PieChartPanel();
-        jPanel10 = new javax.swing.JPanel();
 
         setBackground(new java.awt.Color(245, 245, 245));
         setPreferredSize(new java.awt.Dimension(830, 600));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnl5.setBackground(new java.awt.Color(255, 255, 255));
+        pnl5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jScrollPane1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jScrollPane1.setMaximumSize(null);
+        jScrollPane1.setMinimumSize(null);
 
         jTable1.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         jTable1.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
@@ -111,6 +106,8 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
+        jTable1.setMaximumSize(new java.awt.Dimension(130, 20));
+        jTable1.setPreferredSize(new java.awt.Dimension(830, 210));
         jTable1.getTableHeader().setReorderingAllowed(false);
         jScrollPane1.setViewportView(jTable1);
         if (jTable1.getColumnModel().getColumnCount() > 0) {
@@ -118,60 +115,41 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
             jTable1.getColumnModel().getColumn(0).setMaxWidth(40);
         }
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 810, 150));
+        pnl5.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 810, 180));
 
         jSeparator1.setAlignmentX(0.0F);
         jSeparator1.setAlignmentY(0.0F);
-        jPanel3.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 47, 830, -1));
+        pnl5.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 47, 830, -1));
 
-        add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 380, 810, 150));
+        add(pnl5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 380, 810, 180));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnl4.setBackground(new java.awt.Color(255, 255, 255));
+        pnl4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 153, 51));
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("to");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 20, 30, 30));
+        pnl4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 20, 30, 30));
 
         txtToDate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtToDateActionPerformed(evt);
             }
         });
-        jPanel1.add(txtToDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 20, 120, 30));
-
-        jLabel4.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 153, 51));
-        jLabel4.setText("User");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, -5, -1, 30));
+        pnl4.add(txtToDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 20, 120, 30));
 
         txtFromDate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtFromDateActionPerformed(evt);
             }
         });
-        jPanel1.add(txtFromDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 120, 30));
-
-        jPanel1.add(cmbUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 20, 120, 30));
+        pnl4.add(txtFromDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 120, 30));
 
         jLabel6.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 153, 51));
         jLabel6.setText("Date Range");
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, 20));
-
-        cmbRole.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmbRoleActionPerformed(evt);
-            }
-        });
-        jPanel1.add(cmbRole, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 20, 120, 30));
-
-        jLabel7.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(0, 153, 51));
-        jLabel7.setText("Role");
-        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, -5, -1, 30));
+        pnl4.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, -1, 20));
 
         btnViewReport.setBackground(new java.awt.Color(0, 153, 51));
         btnViewReport.setForeground(new java.awt.Color(255, 255, 255));
@@ -182,80 +160,73 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
                 btnViewReportActionPerformed(evt);
             }
         });
-        jPanel1.add(btnViewReport, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 10, 140, 40));
+        pnl4.add(btnViewReport, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 10, 140, 40));
 
-        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 810, 60));
+        add(pnl4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 810, 60));
 
         jLabel1.setFont(new java.awt.Font("Roboto", 0, 16)); // NOI18N
         jLabel1.setText("Reports Overview");
         add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, -1, -1, 30));
 
-        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnl1.setBackground(new java.awt.Color(255, 255, 255));
+        pnl1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblTotalRequests.setFont(new java.awt.Font("Roboto", 1, 36)); // NOI18N
         lblTotalRequests.setForeground(new java.awt.Color(0, 153, 51));
         lblTotalRequests.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTotalRequests.setText("0000");
-        jPanel4.add(lblTotalRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 160, -1));
+        pnl1.add(lblTotalRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 160, -1));
 
         jLabel14.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(0, 153, 51));
         jLabel14.setText("Total Request");
-        jPanel4.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+        pnl1.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
-        add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 160, 100));
+        add(pnl1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 160, 100));
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel13.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(0, 153, 51));
-        jLabel13.setText("Revenue by month");
-        jPanel5.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+        jPanel5.add(lineChartPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 470, 160));
 
         add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 210, 470, 160));
 
-        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnl3.setBackground(new java.awt.Color(255, 255, 255));
+        pnl3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel11.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(0, 153, 51));
         jLabel11.setText("Total Revenue");
-        jPanel6.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+        pnl3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         lblTotalRevenue.setFont(new java.awt.Font("Roboto", 1, 36)); // NOI18N
         lblTotalRevenue.setForeground(new java.awt.Color(0, 153, 51));
         lblTotalRevenue.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTotalRevenue.setText("000, 000.00");
-        jPanel6.add(lblTotalRevenue, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 290, -1));
+        pnl3.add(lblTotalRevenue, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 290, -1));
 
-        add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 100, 290, 100));
+        add(pnl3, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 100, 290, 100));
 
-        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnl2.setBackground(new java.awt.Color(255, 255, 255));
+        pnl2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel10.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(0, 153, 51));
         jLabel10.setText("Completed Request");
-        jPanel7.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+        pnl2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         lblCompletedRequests.setFont(new java.awt.Font("Roboto", 1, 36)); // NOI18N
         lblCompletedRequests.setForeground(new java.awt.Color(0, 153, 51));
         lblCompletedRequests.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblCompletedRequests.setText("0000");
-        jPanel7.add(lblCompletedRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 160, -1));
+        pnl2.add(lblCompletedRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 160, -1));
 
-        add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 160, 100));
+        add(pnl2, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 160, 100));
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
         jPanel8.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
         jPanel8.add(pieChartPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 330, 160));
 
         add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 210, 330, 160));
-
-        jPanel10.setBackground(new java.awt.Color(0, 153, 51));
-        add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 540, 150, 50));
     }// </editor-fold>//GEN-END:initComponents
 
     
@@ -266,20 +237,9 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
     private void txtFromDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFromDateActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtFromDateActionPerformed
-
-    private void cmbRoleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbRoleActionPerformed
-        Object selected = cmbRole.getSelectedItem();
-
-        if(selected instanceof Role) {
-            loadUserByRole((Role) selected);
-        }
-        else {
-            loadUserByRole(null);
-        }
-    }//GEN-LAST:event_cmbRoleActionPerformed
     private void updatePieChartData(List<RequestSummary> summaries){
         int verifiedRequest = (int) summaries.stream()
-        .filter(rs -> "verified_request".equalsIgnoreCase(rs.getRequestStatus()))
+        .filter(rs -> "payment_verified".equalsIgnoreCase(rs.getRequestStatus()))
         .count();
         
         int processingRequest = (int) summaries.stream()
@@ -304,13 +264,56 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
         pieChartPanel.updateData(newData, "Request by Status");
     
     }
+    
+    private void updateLineChartData(List<RequestSummary> summaries) {
+        Map<Date, Long> requestsPerDay = new TreeMap<>();
+        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"); // adjust to DB format
+
+        for (RequestSummary rs : summaries) {
+            String createdAtStr = rs.getCreatedAt();
+            if (createdAtStr == null) continue;
+
+            try {
+                Date createdAt = formatter.parse(createdAtStr);
+
+                // Normalize to date only
+                Calendar cal = Calendar.getInstance();
+                cal.setTime(createdAt);
+                cal.set(Calendar.HOUR_OF_DAY, 0);
+                cal.set(Calendar.MINUTE, 0);
+                cal.set(Calendar.SECOND, 0);
+                cal.set(Calendar.MILLISECOND, 0);
+                Date day = cal.getTime();
+
+                requestsPerDay.put(day, requestsPerDay.getOrDefault(day, 0L) + 1);
+            } catch (ParseException e) {
+                e.printStackTrace();
+            }
+        }
+
+        List<Date> xData = new ArrayList<>(requestsPerDay.keySet());
+        List<Double> yData = new ArrayList<>();
+        for (Long count : requestsPerDay.values()) yData.add(count.doubleValue());
+
+        Map<String, Map.Entry<List<Date>, List<Double>>> chartData = new LinkedHashMap<>();
+        chartData.put("Requests per Day", new AbstractMap.SimpleEntry<>(xData, yData));
+
+        lineChartPanel.updateData(chartData, "Requests Over Time");
+    }
+    
+    private void initPanelRadius(){
+        pnl1.putClientProperty(FlatClientProperties.STYLE, ""
+                + "arc: 12;");
+        pnl2.putClientProperty(FlatClientProperties.STYLE, ""
+                + "arc: 12;");
+        pnl3.putClientProperty(FlatClientProperties.STYLE, ""
+                + "arc: 12;");
+    }
+    
     private void btnViewReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnViewReportActionPerformed
         String from = getFromDate();
         String to = getToDate();
 
-        Role selectedRole = (cmbRole.getSelectedItem() instanceof Role) ? (Role) cmbRole.getSelectedItem() : null;
-        User selectedUser = (cmbUser.getSelectedItem() instanceof User) ? (User) cmbUser.getSelectedItem() : null;
-        System.out.println(selectedRole + " " + selectedUser);
         if (from == null || to == null) {
             Notifications.getInstance().show(Notifications.Type.WARNING, Notifications.Location.TOP_CENTER, "Please select a date range.");
             return;
@@ -318,10 +321,7 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
 
         requestDAO = new RequestDAO();
         List<RequestSummary> summaries = requestDAO.getAllRequestSummaryFiltered(
-            from, to,
-            selectedRole != null ? selectedRole.getId() : null,
-            selectedUser != null ? selectedUser.getId() : null
-        );
+            from, to);
         
         paymentDAO = new PaymentDAO();
         int totalRevenue = paymentDAO.getTotalRevenueByDateRange(from, to);
@@ -335,6 +335,7 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
         populateCountCards(totalRequests, completedRequests, totalRevenue);
         populateTable(summaries);
         updatePieChartData(summaries);
+        updateLineChartData(summaries);
     }//GEN-LAST:event_btnViewReportActionPerformed
     
     private void populateCountCards(int totalRequests, int completedRequests, int totalRevenue){
@@ -374,41 +375,41 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
         datePicker1.setEditor(txtToDate);
     }
     
-    private void loadRoles(){
-        RoleDAO roleDAO = new RoleDAO();
-        List<Role> roles = roleDAO.getRoles();
-        
-        cmbRole.removeAllItems();
-        cmbRole.addItem("Select a Role");
-        for(Role role : roles){
-            if ("Student".equalsIgnoreCase(role.getType())) {
-                continue;
-            }
-            cmbRole.addItem(role);
-        }
-        cmbRole.setSelectedIndex(0);
-        
-        cmbUser.removeAllItems();
-        cmbUser.addItem("");
-    }
+//    private void loadRoles(){
+//        RoleDAO roleDAO = new RoleDAO();
+//        List<Role> roles = roleDAO.getRoles();
+//        
+//        cmbRole.removeAllItems();
+//        cmbRole.addItem("Select a Role");
+//        for(Role role : roles){
+//            if ("Student".equalsIgnoreCase(role.getType())) {
+//                continue;
+//            }
+//            cmbRole.addItem(role);
+//        }
+//        cmbRole.setSelectedIndex(0);
+//        
+//        cmbUser.removeAllItems();
+//        cmbUser.addItem("");
+//    }
     
-    private void loadUserByRole(Role role){
-        cmbUser.removeAllItems();
-        cmbUser.addItem("");
-        
-        if(role == null){
-            return;
-        }
-        UserDAO userDAO = new UserDAO();
-        List<User> users = userDAO.getUsersByRoleId(role.getId());
-        
-        cmbUser.removeAllItems();
-        cmbUser.addItem("Select a User");
-        
-        for(User user : users){
-            cmbUser.addItem(user);
-        }
-    }
+//    private void loadUserByRole(Role role){
+//        cmbUser.removeAllItems();
+//        cmbUser.addItem("");
+//        
+//        if(role == null){
+//            return;
+//        }
+//        UserDAO userDAO = new UserDAO();
+//        List<User> users = userDAO.getUsersByRoleId(role.getId());
+//        
+//        cmbUser.removeAllItems();
+//        cmbUser.addItem("Select a User");
+//        
+//        for(User user : users){
+//            cmbUser.addItem(user);
+//        }
+//    }
     
     private void loadAddCoursePanel(){
         courseDAO = new CourseDAO();
@@ -536,26 +537,15 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private util.ButtonAction btnViewReport;
-    private javax.swing.JComboBox<Object> cmbRole;
-    private javax.swing.JComboBox<Object> cmbUser;
     private raven.datetime.component.date.DatePicker datePicker;
     private raven.datetime.component.date.DatePicker datePicker1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel10;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
-    private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
@@ -563,7 +553,13 @@ public class GeneralReportsPanel extends javax.swing.JPanel {
     private javax.swing.JLabel lblCompletedRequests;
     private javax.swing.JLabel lblTotalRequests;
     private javax.swing.JLabel lblTotalRevenue;
+    private main.view.general.cards.LineChartPanel lineChartPanel;
     private main.view.general.cards.PieChartPanel pieChartPanel;
+    private javax.swing.JPanel pnl1;
+    private javax.swing.JPanel pnl2;
+    private javax.swing.JPanel pnl3;
+    private javax.swing.JPanel pnl4;
+    private javax.swing.JPanel pnl5;
     private javax.swing.JFormattedTextField txtFromDate;
     private javax.swing.JFormattedTextField txtToDate;
     // End of variables declaration//GEN-END:variables

@@ -57,14 +57,14 @@ public class GeneralDocumentPanel extends javax.swing.JPanel {
         jTable1.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null}
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "SELECT", "# ", "Document type", "Description", "Price"
+                "SELECT", "# ", "Document type", "Description", "Price", "Status"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -80,7 +80,7 @@ public class GeneralDocumentPanel extends javax.swing.JPanel {
             jTable1.getColumnModel().getColumn(1).setMaxWidth(40);
         }
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 790, 440));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 790, 480));
 
         jSeparator1.setAlignmentX(0.0F);
         jSeparator1.setAlignmentY(0.0F);
@@ -262,7 +262,8 @@ public class GeneralDocumentPanel extends javax.swing.JPanel {
                 doc.getId(),
                 doc.getName(),
                 doc.getDescription(),
-                doc.getPrice()
+                doc.getPrice(),
+                doc.getStatus()
             };
             model.addRow(rowData);
         }

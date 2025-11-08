@@ -143,9 +143,12 @@ public class UserDAO {
                 + "u.firstname, "
                 + "u.lastname, "
                 + "u.middlename, "
-                + "u.email "
+                + "u.email, "
+                + "us.status_name AS status_name "
                 + "FROM user u "
-                + "JOIN role r ON u.role_id = r.id ";
+                + "JOIN role r ON u.role_id = r.id "
+                + "JOIN user_status us ON u.user_status_id = us.id "
+                + "ORDER BY u.role_id ASC";
         
         try(
             Connection conn = ConnectionProvider.createConnection();
@@ -161,6 +164,7 @@ public class UserDAO {
                     user.setLastname(rs.getString("lastname"));
                     user.setMiddlename(rs.getString("middlename"));
                     user.setEmail(rs.getString("email"));
+                    user.setStatus(rs.getString("status_name"));
                     users.add(user);
                 }
             }
@@ -180,16 +184,19 @@ public class UserDAO {
                 + "u.firstname, "
                 + "u.lastname, "
                 + "u.middlename, "
-                + "u.email "
+                + "u.email, "
+                + "us.status_name AS status_name "
                 + "FROM user u "
                 + "JOIN role r ON u.role_id = r.id "
+                + "JOIN user_status us ON u.user_status_id = us.id "
                 + "WHERE u.id LIKE ? "
                 + "OR r.type LIKE ? "
                 + "OR u.firstname LIKE ? "
                 + "OR u.lastname LIKE ? "
                 + "OR u.middlename LIKE ? "
-                + "OR u.email LIKE  ? "
-                + "ORDER BY u.id ASC";
+                + "OR u.email LIKE ? "
+                + "OR us.status_name LIKE ? "
+                + "ORDER BY u.role_id ASC";
         
         try (
             Connection conn = ConnectionProvider.createConnection();
@@ -202,6 +209,7 @@ public class UserDAO {
             stmt.setString(4, pattern);
             stmt.setString(5, pattern);
             stmt.setString(6, pattern);
+            stmt.setString(7, pattern);
             
             
             try(ResultSet rs = stmt.executeQuery()){
@@ -213,6 +221,7 @@ public class UserDAO {
                     user.setLastname(rs.getString("lastname"));
                     user.setMiddlename(rs.getString("middlename"));
                     user.setEmail(rs.getString("email"));
+                    user.setStatus(rs.getString("status_name"));
                     users.add(user);
                 }
             }
@@ -226,12 +235,15 @@ public class UserDAO {
         User user = null;
         String sql = "SELECT "
                 + "r.type AS role_type, "
+                + "u.id, "
                 + "u.firstname, "
                 + "u.lastname, "
                 + "u.middlename, "
-                + "u.email "
+                + "u.email, "
+                + "us.status_name AS status_name "
                 + "FROM user u "
                 + "JOIN role r ON u.role_id = r.id "
+                + "JOIN user_status us ON u.user_status_id = us.id "
                 + "WHERE u.id = ? ";
         try(
             Connection conn = ConnectionProvider.createConnection();
@@ -243,10 +255,12 @@ public class UserDAO {
                 while(rs.next()){
                     user = new User();
                     user.setRolename(rs.getString("role_type"));
+                    user.setId(rs.getInt("id"));
                     user.setFirstname(rs.getString("firstname"));
                     user.setLastname(rs.getString("lastname"));
                     user.setMiddlename(rs.getString("middlename"));
                     user.setEmail(rs.getString("email"));
+                    user.setStatus(rs.getString("status_name"));
                 }
             }
             } catch(SQLException e){
@@ -314,7 +328,7 @@ public class UserDAO {
     }
     
     public boolean updateUserById(int userId, User user){
-        String sql = "UPDATE user SET role_id = ?, firstname = ?, lastname = ?, middlename = ?, email = ? WHERE id = ?";
+        String sql = "UPDATE user SET role_id = ?, firstname = ?, lastname = ?, middlename = ?, email = ?, user_status_id = ? WHERE id = ?";
             try(
                 Connection conn = ConnectionProvider.createConnection();
                 PreparedStatement stmt = conn.prepareStatement(sql);
@@ -324,7 +338,8 @@ public class UserDAO {
                 stmt.setString(3, user.getLastname());
                 stmt.setString(4, user.getMiddlename());
                 stmt.setString(5, user.getEmail());
-                stmt.setInt(6, userId); 
+                stmt.setInt(6, user.getStatusId());
+                stmt.setInt(7, userId); 
                 int rowsAffected = stmt.executeUpdate();
                 return rowsAffected > 0;
 

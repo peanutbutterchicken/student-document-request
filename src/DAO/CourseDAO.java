@@ -9,22 +9,57 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import main.models.Course;
+import main.models.CourseStatus;
 
 
 public class CourseDAO {
     
-    public List<Course> getAllCourse(){
+    public List<Course> getAvailableCourse(){
         List<Course> courses = new ArrayList<>();
+        String sql = "SELECT "
+                + "c.*, "
+                + "cs.type AS course_status "
+                + "FROM course c "
+                + "JOIN course_status cs ON c.course_status_id = cs.id "
+                + "WHERE course_status_id = 1";
         
         try(
             Connection conn = ConnectionProvider.createConnection();
-            PreparedStatement stmt = conn.prepareStatement("select * from course")
+            PreparedStatement stmt = conn.prepareStatement(sql);
         ){
             ResultSet rs = stmt.executeQuery();
             while(rs.next()){
                 Course course = new Course();
                 course.setID(rs.getInt("id"));
                 course.setName(rs.getString("name"));
+                course.setCourseStatus(rs.getString("course_status"));
+                courses.add(course);
+            }
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }  
+        return courses;
+    }
+    
+    public List<Course> getAllCourse(){
+        List<Course> courses = new ArrayList<>();
+        String sql = "SELECT "
+                + "c.*, "
+                + "cs.type AS course_status "
+                + "FROM course c "
+                + "JOIN course_status cs ON c.course_status_id = cs.id ";
+        
+        try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+        ){
+            ResultSet rs = stmt.executeQuery();
+            while(rs.next()){
+                Course course = new Course();
+                course.setID(rs.getInt("id"));
+                course.setName(rs.getString("name"));
+                course.setCourseStatus(rs.getString("course_status"));
                 courses.add(course);
             }
         }
@@ -36,7 +71,12 @@ public class CourseDAO {
     
     public Course getCourseById(int courseId){
         Course course = null;
-        String sql = "SELECT * FROM course WHERE id = ?";
+        String sql = "SELECT "
+                + "c.*, "
+                + "cs.type AS course_status "
+                + "FROM course c "
+                + "JOIN course_status cs ON c.course_status_id = cs.id "
+                + "WHERE c.id = ?";
         
         try(
             Connection conn = ConnectionProvider.createConnection();
@@ -48,6 +88,8 @@ public class CourseDAO {
                     course = new Course();
                     course.setID(rs.getInt("id"));
                     course.setName(rs.getString("name"));
+                    course.setCourseStatusId(rs.getInt("course_status_id"));
+                    course.setCourseStatus(rs.getString("course_status"));
                 }
             }
         }
@@ -74,13 +116,14 @@ public class CourseDAO {
     }
     
     public boolean updateCourseById(Course course, int courseId){
-        String sql = "UPDATE course SET name = ? WHERE id = ?";
+        String sql = "UPDATE course SET name = ?, course_status_id = ? WHERE id = ?";
         try(
             Connection conn = ConnectionProvider.createConnection();
             PreparedStatement stmt = conn.prepareStatement(sql);
         ){
             stmt.setString(1, course.getName());
-            stmt.setInt(2, courseId);
+            stmt.setInt(2, course.getCourseStatusId());
+            stmt.setInt(3, courseId);
             
             int rowsAffected = stmt.executeUpdate();
             return rowsAffected > 0;
@@ -89,5 +132,29 @@ public class CourseDAO {
             e.printStackTrace();
         }  
         return false;
+    }
+    
+    public List<CourseStatus> getAllCourseStatus(){
+        List<CourseStatus> stats = new ArrayList<>();
+        String sql = "SELECT * FROM course_status";
+        
+       try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+        ){
+            try(ResultSet rs = stmt.executeQuery()){
+                while(rs.next()){
+                    CourseStatus stat = new CourseStatus();
+                    stat.setId(rs.getInt("id"));
+                    stat.setType(rs.getString("type"));
+                    stats.add(stat);
+                }
+            }
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }  
+        return stats;
+        
     }
 }

@@ -4,6 +4,7 @@ package main.view.staff;
 import main.view.general.GeneralAuditPanel;
 import main.view.general.GeneralCoursePanel;
 import main.view.general.GeneralDocumentPanel;
+import main.view.general.GeneralReportsPanel;
 import raven.popup.GlassPanePopup;
 import raven.toast.Notifications;
 
@@ -23,6 +24,7 @@ public class StaffMainFrame extends javax.swing.JFrame {
     private StaffDashBoardPanel staffDashBoardPanel;
     private StaffRequestPanel staffRequestPanel;
     
+    private GeneralReportsPanel generalReportsPanel;
     private GeneralAuditPanel generalAuditPanel;
     private GeneralCoursePanel generalCoursePanel;
     private GeneralDocumentPanel generalDocumentPanel; 
@@ -87,18 +89,20 @@ public class StaffMainFrame extends javax.swing.JFrame {
     private void initPanels(){
         staffDashBoardPanel = new StaffDashBoardPanel();
         staffRequestPanel = new StaffRequestPanel();
+        
+        generalReportsPanel = new GeneralReportsPanel();
         generalAuditPanel = new GeneralAuditPanel();
         generalCoursePanel = new GeneralCoursePanel();
         generalDocumentPanel = new GeneralDocumentPanel();    
         
-        
+        pnlMainContent.add(generalReportsPanel, "generalReportsPanel");
         pnlMainContent.add(staffDashBoardPanel, "staffDashBoardPanel");
         pnlMainContent.add(staffRequestPanel, "staffRequestPanel");
         pnlMainContent.add(generalAuditPanel, "generalAuditPanel");
         pnlMainContent.add(generalDocumentPanel, "generalDocumentPanel");
         pnlMainContent.add(generalCoursePanel, "generalCoursePanel");
         
-        showPanel("adminSettingsPanel"); 
+        showPanel("staffDashBoardPanel"); 
     }
     
     private void setupNavigationListener(){

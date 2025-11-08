@@ -1,7 +1,6 @@
 
 package main.view.staff;
 
-import main.view.admin.*;
 import DAO.RequestDAO;
 import DAO.UserDAO;
 import com.formdev.flatlaf.FlatClientProperties;
@@ -46,6 +45,22 @@ public class StaffDashBoardPanel extends javax.swing.JPanel {
         jLabel18 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
+        pnlTotalCompleted = new javax.swing.JPanel();
+        jPanel7 = new javax.swing.JPanel();
+        lblTotalCompleted = new javax.swing.JLabel();
+        pnlIconContainer3 = new javax.swing.JPanel();
+        jPanel8 = new javax.swing.JPanel();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        jLabel21 = new javax.swing.JLabel();
+        pnlHandled = new javax.swing.JPanel();
+        jPanel9 = new javax.swing.JPanel();
+        lblMyCompleted = new javax.swing.JLabel();
+        pnlIconContainer4 = new javax.swing.JPanel();
+        jPanel10 = new javax.swing.JPanel();
+        jLabel22 = new javax.swing.JLabel();
+        jLabel23 = new javax.swing.JLabel();
+        jLabel24 = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(245, 245, 245));
         setPreferredSize(new java.awt.Dimension(830, 600));
@@ -129,7 +144,7 @@ public class StaffDashBoardPanel extends javax.swing.JPanel {
         pnlActiveRequests.add(pnlIconContainer2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 40, 40));
 
         jLabel16.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
-        jLabel16.setText("requests awaiting  to check");
+        jLabel16.setText("request/s awaiting  to check");
         pnlActiveRequests.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 60, -1, -1));
 
         jLabel17.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
@@ -137,11 +152,81 @@ public class StaffDashBoardPanel extends javax.swing.JPanel {
         pnlActiveRequests.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
         add(pnlActiveRequests, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, 280, 120));
+
+        pnlTotalCompleted.setBackground(new java.awt.Color(255, 255, 255));
+        pnlTotalCompleted.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
+        pnlTotalCompleted.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 190, 70));
+
+        lblTotalCompleted.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
+        lblTotalCompleted.setForeground(new java.awt.Color(0, 153, 0));
+        lblTotalCompleted.setText("00");
+        pnlTotalCompleted.add(lblTotalCompleted, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 52, -1, 30));
+
+        pnlIconContainer3.setBackground(new java.awt.Color(0, 153, 0));
+        pnlIconContainer3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel8.setBackground(new java.awt.Color(0, 153, 0));
+        jPanel8.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlIconContainer3.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 40, 40));
+
+        jLabel19.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel19.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/icons/heat.png"))); // NOI18N
+        jLabel19.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        pnlIconContainer3.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 40, 40));
+
+        pnlTotalCompleted.add(pnlIconContainer3, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 40, 40));
+
+        jLabel20.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        jLabel20.setText("completed request today");
+        pnlTotalCompleted.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 60, -1, -1));
+
+        jLabel21.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        jLabel21.setText("Total Completed Request");
+        pnlTotalCompleted.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        add(pnlTotalCompleted, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 280, 120));
+
+        pnlHandled.setBackground(new java.awt.Color(255, 255, 255));
+        pnlHandled.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel9.setBackground(new java.awt.Color(255, 255, 255));
+        pnlHandled.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 190, 70));
+
+        lblMyCompleted.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
+        lblMyCompleted.setForeground(new java.awt.Color(0, 153, 0));
+        lblMyCompleted.setText("00");
+        pnlHandled.add(lblMyCompleted, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 52, -1, 30));
+
+        pnlIconContainer4.setBackground(new java.awt.Color(0, 153, 0));
+        pnlIconContainer4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel10.setBackground(new java.awt.Color(0, 153, 0));
+        jPanel10.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlIconContainer4.add(jPanel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 40, 40));
+
+        jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/icons/heat.png"))); // NOI18N
+        jLabel22.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        pnlIconContainer4.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 40, 40));
+
+        pnlHandled.add(pnlIconContainer4, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 40, 40));
+
+        jLabel23.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        jLabel23.setText("request/s handled today");
+        pnlHandled.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 60, -1, -1));
+
+        jLabel24.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        jLabel24.setText("Requests Handled");
+        pnlHandled.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        add(pnlHandled, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 140, 280, 120));
     }// </editor-fold>//GEN-END:initComponents
     public void loadStaffData(){
         loadUserName();
         loadDate();
-        loadActiveRequestCount();
+        loadCardsData();
     }
     
     private void loadUserName(){
@@ -165,9 +250,11 @@ public class StaffDashBoardPanel extends javax.swing.JPanel {
         lblDate.setText(formattedDate);
     }
     
-    private void loadActiveRequestCount(){
+    private void loadCardsData(){
         requestDAO = new RequestDAO();
         lblActiveRequestCount.setText(String.valueOf(requestDAO.getActiveRequestCount()));
+        lblMyCompleted.setText(String.valueOf(requestDAO.getMyTotalCompletedRequestToday()));
+        lblTotalCompleted.setText(String.valueOf(requestDAO.getTotalCompletedRequestToday()));
     }
     
     private void initPanelRadius(){
@@ -176,33 +263,56 @@ public class StaffDashBoardPanel extends javax.swing.JPanel {
         
         pnlActiveRequests.putClientProperty(FlatClientProperties.STYLE, ""
                 + "arc: 12;");
+        pnlTotalCompleted.putClientProperty(FlatClientProperties.STYLE, ""
+                + "arc: 12;");
+        pnlHandled.putClientProperty(FlatClientProperties.STYLE, ""
+                + "arc: 12;");
         
     }
     
     private void initIconContainerRadius(){
         pnlIconContainer2.putClientProperty(FlatClientProperties.STYLE, ""
                 + "arc: 40;");
-        
+        pnlIconContainer3.putClientProperty(FlatClientProperties.STYLE, ""
+                + "arc: 40;");
+        pnlIconContainer4.putClientProperty(FlatClientProperties.STYLE, ""
+                + "arc: 40;");
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JPanel jPanel9;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JLabel lblActiveRequestCount;
     private javax.swing.JLabel lblDate;
+    private javax.swing.JLabel lblMyCompleted;
+    private javax.swing.JLabel lblTotalCompleted;
     private javax.swing.JLabel lblUserName;
     private javax.swing.JPanel pnlActiveRequests;
+    private javax.swing.JPanel pnlHandled;
     private javax.swing.JPanel pnlIconContainer2;
+    private javax.swing.JPanel pnlIconContainer3;
+    private javax.swing.JPanel pnlIconContainer4;
+    private javax.swing.JPanel pnlTotalCompleted;
     private javax.swing.JPanel pnlWelcomeContainer;
     private javax.swing.JPanel pnlWelcomeContainer1;
     // End of variables declaration//GEN-END:variables

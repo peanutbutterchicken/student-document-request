@@ -1,4 +1,4 @@
-
+    
 package main.view.general.cards;
 
 import org.knowm.xchart.PieChart;
@@ -23,8 +23,9 @@ public class PieChartPanel extends javax.swing.JPanel {
             setLayout(new BorderLayout());
             JLabel placeholder = new JLabel("Pie Chart Preview", SwingConstants.CENTER);
             placeholder.setForeground(Color.GRAY);
+            placeholder.setBackground(Color.WHITE);
             placeholder.setBackground(new Color(255,255,255));
-            placeholder.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            placeholder.setFont(new Font("Roboto", Font.PLAIN, 14));
             add(placeholder, BorderLayout.CENTER);
             return;
         }
@@ -34,7 +35,7 @@ public class PieChartPanel extends javax.swing.JPanel {
         placeholder.put("Released", 30);
         placeholder.put("Completed", 40);
 
-        initChart(placeholder, "Request Status Overview");
+        initChart(placeholder, "Select a date range");
         
     }
     

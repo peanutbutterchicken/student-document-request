@@ -21,7 +21,7 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
     private void initComponents() {
 
         datePicker = new raven.datetime.component.date.DatePicker();
-        jLabel2 = new javax.swing.JLabel();
+        lblPayMethod1 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jPanel = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
@@ -30,10 +30,9 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
         jLabel8 = new javax.swing.JLabel();
         jSeparator2 = new javax.swing.JSeparator();
         jSeparator3 = new javax.swing.JSeparator();
-        jLabel9 = new javax.swing.JLabel();
+        lblPayMethod2 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         jLabel16 = new javax.swing.JLabel();
         txtRefNo = new javax.swing.JTextField();
@@ -45,12 +44,15 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
         lblAccName = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         btnView = new javax.swing.JButton();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
 
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        jLabel2.setText("via GCash.");
-        add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, -1, -1));
+        lblPayMethod1.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        lblPayMethod1.setText("Payment Method.");
+        add(lblPayMethod1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, 130, -1));
 
         jLabel3.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
         jLabel3.setText("Please review your request and complete the payment");
@@ -74,24 +76,20 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
         jPanel.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, 360, 10));
         jPanel.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, 360, 10));
 
-        jLabel9.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
-        jLabel9.setText("(Icon) Pay via GCash:");
-        jPanel.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, -1, -1));
+        lblPayMethod2.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        lblPayMethod2.setText("Payment Method");
+        jPanel.add(lblPayMethod2, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 180, 190, -1));
 
         jLabel11.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
         jLabel11.setText("Account Name:");
         jPanel.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, -1, -1));
 
         jLabel12.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        jLabel12.setText("GCash No:");
+        jLabel12.setText("Account No:");
         jPanel.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 230, -1, -1));
 
-        jLabel13.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        jLabel13.setText("below.");
-        jPanel.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 280, -1, -1));
-
         jLabel15.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        jLabel15.setText("GCash Reference No:");
+        jLabel15.setText("Reference No:");
         jPanel.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, -1, -1));
 
         jLabel16.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
@@ -113,8 +111,8 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
         jPanel.add(txtAmount, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 340, 230, 20));
 
         jLabel14.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
-        jLabel14.setText("After payment, input your Reference Number, Amount, and Date");
-        jPanel.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, -1, -1));
+        jLabel14.setText("After payment, input your Reference Number and Amount below.");
+        jPanel.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 280, -1, -1));
 
         lblGCashNo.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
         lblGCashNo.setText("AAAAAAAAAAAAAAAAAAAAAAAAAAA");
@@ -145,7 +143,19 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
         });
         jPanel.add(btnView, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 70, 130, 30));
 
+        jLabel13.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        jLabel13.setText(" Pay via ");
+        jPanel.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(62, 180, 50, -1));
+
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/icons/send_money.png"))); // NOI18N
+        jPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 177, 30, 20));
+
         add(jPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 410, 410));
+
+        jLabel6.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel6.setText("via ");
+        add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, -1, -1));
     }// </editor-fold>//GEN-END:initComponents
    
     private void txtRefNoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtRefNoActionPerformed
@@ -219,6 +229,7 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
         }
     }
     
+    
     // admin account, to-do: separate db and a module for settting this up.
     private void setTxtAccName(String name){
         lblAccName.setText(name);
@@ -228,11 +239,17 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
         lblGCashNo.setText(no);
     }
     
+    private void setTxtPaymentMethod(String payMethod){
+        lblPayMethod1.setText(payMethod);
+        lblPayMethod2.setText(payMethod);
+    }
+    
     private void loadPaymentCredentials(){
         PaymentCredentialDAO dao = new PaymentCredentialDAO();
         PaymentCredential cred = dao.getPaymentCredentials();
         setTxtAccName(cred.getAccountName());
         setTxtGCashNo(cred.getGcashNumber());
+        setTxtPaymentMethod(cred.getPaymentMethod());
     }
     
     public boolean validatePaymentFields() {
@@ -245,6 +262,7 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnView;
     private raven.datetime.component.date.DatePicker datePicker;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -252,18 +270,19 @@ public class StudentPaymentPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JLabel lblAccName;
     private javax.swing.JLabel lblGCashNo;
+    private javax.swing.JLabel lblPayMethod1;
+    private javax.swing.JLabel lblPayMethod2;
     private javax.swing.JLabel lblPurpose;
     private javax.swing.JLabel lblTotalFee;
     private javax.swing.JTextField txtAmount;
