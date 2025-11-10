@@ -4,7 +4,7 @@ package main.models;
 public class RequestHistory {
     int id;
     int requestId;
-    String changedBy;
+    int changedBy;
     String createdAt;
     String note;
     int requestStatusId;
@@ -28,11 +28,11 @@ public class RequestHistory {
         this.requestId = requestId;
     }
 
-    public String getChangedBy() {
+    public int getChangedBy() {
         return changedBy;
     }
 
-    public void setChangedBy(String changedBy) {
+    public void setChangedBy(int changedBy) {
         this.changedBy = changedBy;
     }
 

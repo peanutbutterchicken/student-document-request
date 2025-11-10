@@ -6,7 +6,6 @@ import main.models.User;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import main.models.Role;
 
 public class UserDAO {
     
@@ -305,7 +304,7 @@ public class UserDAO {
     }
     
     public boolean addUser(User user){
-        String sql = "INSERT INTO user(role_id, firstname, lastname, middlename, email, password_hash) VALUES(?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO user(role_id, firstname, lastname, middlename, email, password_hash, user_status_id) VALUES(?, ?, ?, ?, ?, ?, ?)";
         if(!isExistingEmail(user.getEmail())){
             try(
                 Connection conn = ConnectionProvider.createConnection();
@@ -317,6 +316,7 @@ public class UserDAO {
                 stmt.setString(4, user.getMiddlename());
                 stmt.setString(5, user.getEmail());
                 stmt.setString(6, user.getPasswordHash());
+                stmt.setInt(7, user.getStatusId());
                 stmt.executeUpdate();
 
             } catch(SQLException e){
@@ -411,5 +411,41 @@ public class UserDAO {
                 e.printStackTrace();
         }
         return 0;
+    }
+    
+    public boolean updateUserPasswordHash(String hash, int id){
+        String sql = "UPDATE user SET password_hash = ? WHERE id = ?";
+        try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ){
+            stmt.setString(1, hash);
+            stmt.setInt(2, id);
+            
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+        }
+        catch(SQLException e){
+                e.printStackTrace();
+        }
+        return false;
+    }
+    
+    public boolean updateUserStatus(int statusId, int userId){
+        String sql = "UPDATE user SET user_status_id = ? WHERE id = ?";
+        try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ){
+            stmt.setInt(1, statusId);
+            stmt.setInt(2, userId);
+            
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+        }
+        catch(SQLException e){
+                e.printStackTrace();
+        }
+        return false;
     }
 }

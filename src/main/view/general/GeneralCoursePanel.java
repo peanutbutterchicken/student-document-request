@@ -149,7 +149,7 @@ public class GeneralCoursePanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnEditActionPerformed
 
     private void jtxtSearchKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jtxtSearchKeyReleased
-//        search(jtxtSearch.getText().trim());
+        search(jtxtSearch.getText().trim());
     }//GEN-LAST:event_jtxtSearchKeyReleased
     
     private void loadAddCoursePanel(){
@@ -223,32 +223,29 @@ public class GeneralCoursePanel extends javax.swing.JPanel {
         return ids;
     }
     
-//    private void search(String search){
-//        try{
-//            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
-//            if(jTable1.isEditing()){
-//                jTable1.getCellEditor().stopCellEditing();
-//            }
-//            model.setRowCount(0);
-//            List<User> users = userDAO.search(search);
-//            for (User user : users){
-//                Object[] rowData = new Object[]{
-//                    Boolean.FALSE,
-//                    user.getId(),
-//                    user.getRolename(),
-//                    user.getFirstname(),
-//                    user.getLastname(),
-//                    user.getMiddlename(),
-//                    user.getEmail()
-//                };
-//                model.addRow(rowData);
-//            }
-//        }
-//        catch(Exception e){
-//            e.printStackTrace();
-//        }
-//    }
-//    
+    private void search(String search){
+        try{
+            DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+            if(jTable1.isEditing()){
+                jTable1.getCellEditor().stopCellEditing();
+            }
+            model.setRowCount(0);
+            List<Course> courses = courseDAO.search(search);
+            for (Course c : courses){
+                Object[] rowData = new Object[]{
+                    Boolean.FALSE,
+                    c.getID(),
+                    c.getName(),
+                    c.getCourseStatus()
+                };
+                model.addRow(rowData);
+            }
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+    
 
     public void loadAllCourse(){
         courseDAO = new CourseDAO();

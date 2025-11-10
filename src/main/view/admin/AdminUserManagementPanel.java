@@ -208,6 +208,7 @@ public class AdminUserManagementPanel extends javax.swing.JPanel {
                                 user.setMiddlename(mname);
                                 user.setEmail(email);
                                 user.setPasswordHash(controller.HashPassword(pw));
+                                user.setStatusId(3); // 3 = "To_Change_Password" for users added by the admin to change their password on first login.
                             
                             if(userDAO.addUser(user)){
                                 Notifications.getInstance().show(Notifications.Type.SUCCESS, Notifications.Location.TOP_CENTER, "User added Successfully!");

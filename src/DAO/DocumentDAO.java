@@ -201,4 +201,44 @@ public class DocumentDAO {
         }  
         return stats;
     }
+    
+    public List<Document> search(String search) {
+        List<Document> docs = new ArrayList<>();
+
+        String sql = "SELECT "
+                + "d.*, "
+                + "ds.type AS document_status "
+                + "FROM document d "
+                + "JOIN document_status ds ON d.document_status_id = ds.id "
+                + "WHERE d.id LIKE ? "
+                + "OR d.type LIKE ? "
+                + "OR d.price LIKE ? "
+                + "OR ds.type LIKE ? "
+                + "ORDER BY d.id ASC";
+        try (
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)
+        ) {
+            String pattern = "%" + search + "%";
+            stmt.setString(1, pattern);
+            stmt.setString(2, pattern);
+            stmt.setString(3, pattern);
+            stmt.setString(4, pattern);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Document d = new Document();
+                    d.setId(rs.getInt("id"));
+                    d.setName(rs.getString("type"));
+                    d.setDescription(rs.getString("description"));
+                    d.setPrice(rs.getInt("price"));
+                    d.setStatus(rs.getString("document_status"));
+                    docs.add(d);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return docs;
+    }
 }

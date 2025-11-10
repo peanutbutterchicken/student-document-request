@@ -52,4 +52,41 @@ public class RequestHistoryDAO {
         }
         return historyList;
     }
+    
+    public RequestHistory getRequestHistoryByRequestId(int id){
+        RequestHistory his = null;
+        String sql = "SELECT "
+                + "rh.*, "
+                + "r.type AS role_type, "
+                + "u.lastname, "
+                + "rs.type AS request_status "
+                + "FROM request_history rh "
+                + "JOIN user u ON rh.changed_by = u.id "
+                + "JOIN role r ON u.role_id = r.id "
+                + "JOIN request_status rs ON rh.request_status_id = rs.id "
+                + "WHERE request_id = ?";
+        
+        try(
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql);
+            ){
+            stmt.setInt(1, id);
+            try(ResultSet rs = stmt.executeQuery()){
+                while(rs.next()){
+                    his = new RequestHistory();
+                    his.setId(rs.getInt("id"));
+                    his.setRequestId(rs.getInt("request_id"));
+                    his.setChangedBy(rs.getInt("changed_by"));
+                    his.setChangedByRoleAndName(rs.getString("role_type") + " - " + rs.getString("lastname"));   
+                    his.setCreatedAt(rs.getString("created_at"));
+                    his.setNote(rs.getString("notes"));
+                    his.setRequestStatusType(rs.getString("request_status"));
+                }
+            }
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        return his;
+    }
 }

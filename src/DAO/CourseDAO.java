@@ -157,4 +157,43 @@ public class CourseDAO {
         return stats;
         
     }
+    
+    public List<Course> search(String search) {
+        List<Course> courses = new ArrayList<>();
+
+        String sql = "SELECT "
+                + "c.id, "
+                + "c.name, "
+                + "c.course_status_id, "
+                + "cs.type AS course_status "
+                + "FROM course c "
+                + "JOIN course_status cs ON c.course_status_id = cs.id "
+                + "WHERE c.id LIKE ? "
+                + "OR c.name LIKE ? "
+                + "OR cs.type LIKE ? "
+                + "ORDER BY c.id ASC";
+        try (
+            Connection conn = ConnectionProvider.createConnection();
+            PreparedStatement stmt = conn.prepareStatement(sql)
+        ) {
+            String pattern = "%" + search + "%";
+            stmt.setString(1, pattern);
+            stmt.setString(2, pattern);
+            stmt.setString(3, pattern);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Course c = new Course();
+                    c.setID(rs.getInt("id"));
+                    c.setName(rs.getString("name"));
+                    c.setCourseStatus(rs.getString("course_status"));
+                    courses.add(c);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return courses;
+    }
+    
 }

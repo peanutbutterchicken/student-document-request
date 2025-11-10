@@ -1,17 +1,12 @@
 
 package main.models;
 
-/**
- *
- * @author markj
- */
-
 public class User {
     private int ID;
     private int roleID = 4; // requester
     private String firstname, lastname, middlename, email, password, passwordHash, OTP, rolename;
     private String status;
-    private int statusId;
+    private int statusId = 1; // default value = "Active"
     
     public User(String email, String password){
         this.email = email;

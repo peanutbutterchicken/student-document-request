@@ -4,6 +4,7 @@ package main.view.staff;
 import DAO.DocumentDAO;
 import DAO.PaymentDAO;
 import DAO.RequestDAO;
+import DAO.RequestHistoryDAO;
 import DAO.UserDAO;
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
@@ -16,9 +17,11 @@ import main.controller.RequestController;
 import main.models.Document;
 import main.models.Payment;
 import main.models.Request;
+import main.models.RequestHistory;
 import main.models.RequestSummary;
 import main.models.User;
 import main.view.admin.cards.StaffEmailProcessRequestPanel;
+import main.view.resources.components.GenericModalPanel;
 import main.view.resources.components.LoadingCard;
 import raven.popup.DefaultOption;
 import raven.popup.GlassPanePopup;
@@ -31,6 +34,7 @@ import util.TableHeaderAlignment;
 public class StaffRequestPanel extends javax.swing.JPanel {
     
     private StaffEmailProcessRequestPanel staffEmailProcessRequestPanel;
+    private GenericModalPanel genericModalPanel;
     
     private RequestController requestController;
     private EmailServiceController emailController;
@@ -152,66 +156,93 @@ public class StaffRequestPanel extends javax.swing.JPanel {
 
     private void btnOpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOpenActionPerformed
         List<Integer> ids = getSelectedRequest();
-        
-        requestDAO = new RequestDAO();
-        documentDAO = new DocumentDAO();
-        paymentDAO = new PaymentDAO();
-        userDAO = new UserDAO();
-        if(!ids.isEmpty()){
-            if(ids.size() == 1){
-                int id = ids.get(0);
-                Request req = requestDAO.getRequestByRequestId(id);
-                List<Document> docs = documentDAO.getSelectedDocuments(id);
-                Payment payment = paymentDAO.getPaymentByRequestId(id);
-                User requester = userDAO.getRequesterDetails(id);
-                
-                String requesterFullname = requestDAO.getRequesterFullNameByRequestId(id);
-                
-                if(req == null){
-                    Notifications.getInstance().show(Notifications.Type.WARNING, "Request not found");
-                    return;
-                }
-                
-                String status = req.getRequestStatus();
-                String mode = req.getModeOfDeliveryType();
-                System.out.println("DEBUG >> Status: '" + status + "'");
-                System.out.println("DEBUG >> Mode: '" + mode + "'");
-                
-                if(status.equalsIgnoreCase("PAYMENT_VERIFIED") || status.equalsIgnoreCase("PROCESSING_DOCUMENT")){ // create a check where only one staff can process one request. so that no intervension and duplication on process. also make a way for a staff to cancel process?
-                    if(mode.equalsIgnoreCase("pickup")){
-                        // scheduler here, kung may extra time.
-                    }
-                    else if(mode.equalsIgnoreCase("email")){
-                        loadStaffEmailProcessRequestPanel(req, requester, docs, payment, requestDAO);
-                        requestDAO.updateRequestStatus(5, id); // 5 = processing_document
-                        
-                        if(!status.equalsIgnoreCase("PROCESSING_DOCUMENT")){
-                            requestDAO.addRequestHistory(id, 5, "");
-                        }
-                        loadAllRequestSummaryForStaff();
-                    }
-                    else{
-                        Notifications.getInstance().show(Notifications.Type.WARNING, "Unknown request mode: " + mode);
-                    }
-                }
-                else{
-                    Notifications.getInstance().show(Notifications.Type.WARNING, "Unsupported request status: " + status);
-                }
-            }
-            else{
-                Notifications.getInstance().show(Notifications.Type.WARNING, "Please select only one request");
-            }
-        }
-        else{
-            Notifications.getInstance().show(Notifications.Type.WARNING, "Please select a request to open");
-        }
+
+       if (ids.isEmpty()) {
+           notifyWarning("Please select a request to open");
+           return;
+       }
+
+       if (ids.size() > 1) {
+           notifyWarning("Please select only one request");
+           return;
+       }
+
+       int id = ids.get(0);
+       initDAOs();
+
+       Request req = requestDAO.getRequestByRequestId(id);
+       if (req == null) {
+           notifyWarning("Request not found");
+           return;
+       }
+
+       List<Document> docs = documentDAO.getSelectedDocuments(id);
+       Payment payment = paymentDAO.getPaymentByRequestId(id);
+       User requester = userDAO.getRequesterDetails(id);
+
+       String status = req.getRequestStatus();
+       String mode = req.getModeOfDeliveryType();
+
+       System.out.println("DEBUG >> Status: '" + status + "'");
+       System.out.println("DEBUG >> Mode: '" + mode + "'");
+
+       switch (status.toUpperCase()) {
+           case "PAYMENT_VERIFIED" -> handlePaymentVerified(req, requester, docs, payment, mode, id);
+           case "PROCESSING_DOCUMENT" -> handleProcessingDocument(req, requester, docs, payment, id);
+           default -> notifyWarning("Unsupported request status: " + status);
+       }
     }//GEN-LAST:event_btnOpenActionPerformed
 
     private void jtxtSearchKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jtxtSearchKeyReleased
         search(jtxtSearch.getText().trim());
     }//GEN-LAST:event_jtxtSearchKeyReleased
- 
-    private void search(String search){
+    
+    private void initDAOs() {
+       requestDAO = new RequestDAO();
+       documentDAO = new DocumentDAO();
+       paymentDAO = new PaymentDAO();
+       userDAO = new UserDAO();
+   }
+
+   private void notifyWarning(String message) {
+       Notifications.getInstance().show(Notifications.Type.WARNING, message);
+   }
+
+   private void handlePaymentVerified(Request req, User requester, List<Document> docs, Payment payment, String mode, int id) {
+
+       if (mode.equalsIgnoreCase("pickup")) {
+           // scheduler here if you want to add later
+           return;
+       }
+
+       if (mode.equalsIgnoreCase("email")) {
+           loadStaffEmailProcessRequestPanel(req, requester, docs, payment, requestDAO);
+           requestDAO.updateRequestStatus(5, id); // 5 = processing_document
+
+           if (!req.getRequestStatus().equalsIgnoreCase("PROCESSING_DOCUMENT")) {
+               requestDAO.addRequestHistory(id, 5, "");
+           }
+
+           loadAllRequestSummaryForStaff();
+           return;
+       }
+
+       notifyWarning("Unknown request mode: " + mode);
+   }
+
+   private void handleProcessingDocument(Request req, User requester, List<Document> docs, Payment payment, int id) {
+
+       RequestHistoryDAO dao = new RequestHistoryDAO();
+       RequestHistory history = dao.getRequestHistoryByRequestId(id);
+
+       if (history.getChangedBy() == User.getCurrentUser().getId()) {
+           loadStaffEmailProcessRequestPanel(req, requester, docs, payment, requestDAO);
+       } else {
+           loadThisDocumentIsAlreadyBeingProcessed(history.getChangedByRoleAndName());
+       }
+   }
+   
+   private void search(String search){
         try{
             DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
             if(jTable1.isEditing()){
@@ -356,6 +387,28 @@ public class StaffRequestPanel extends javax.swing.JPanel {
        LoadingCard loadingCard = new LoadingCard();
        loadingCard.setVisible(true);
    }
+   
+   private void loadThisDocumentIsAlreadyBeingProcessed(String roleAndLastName){
+       genericModalPanel = new GenericModalPanel("Oops !!", ("This request is already being proccessed by " + roleAndLastName));
+       
+       DefaultOption option = new DefaultOption(){
+            @Override
+            public boolean closeWhenClickOutside(){
+                return true;
+            }
+        };
+        String actions[] = new String[]{"Close"};
+        GlassPanePopup.showPopup(new SimplePopupBorder(genericModalPanel, "", actions, (pc, i) -> {
+                if(i==1){
+                    pc.closePopup();
+                }
+                else{
+                    pc.closePopup();
+                }
+            } 
+        ));      
+   }
+   
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private util.ButtonAction btnOpen;
     private util.ButtonAction btnRefreshList;

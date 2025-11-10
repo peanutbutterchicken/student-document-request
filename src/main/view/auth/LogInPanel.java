@@ -1,16 +1,25 @@
 
 package main.view.auth;
 
+import DAO.UserDAO;
 import com.formdev.flatlaf.FlatClientProperties;
 import java.awt.Window;
+import java.awt.event.KeyEvent;
+import java.util.Arrays;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import main.models.User;
 import main.controller.LogInController;
+import main.controller.SignUpController;
 import main.view.accounting.AccountingMainFrame;
 import main.view.admin.AdminMainFrame;
+import main.view.auth.cards.ChangePasswordPanel;
 import main.view.staff.StaffMainFrame;
 import main.view.student.StudentMainFrame;
+import raven.popup.DefaultOption;
+import raven.popup.GlassPanePopup;
+import raven.popup.component.SimplePopupBorder;
+import raven.toast.Notifications;
 
 public class LogInPanel extends javax.swing.JPanel {
 
@@ -21,11 +30,16 @@ public class LogInPanel extends javax.swing.JPanel {
     private NavigationListener listener;
     
     private LogInController logInController;
+    private SignUpController signUpController;
     
     private AdminMainFrame adminFrame;
     private AccountingMainFrame accountingFrame;
     private StaffMainFrame staffFrame;
     private StudentMainFrame studentFrame;
+    
+    private UserDAO userDAO;
+    
+    private ChangePasswordPanel changePasswordPanel;
    
     public void setNavigationListener(NavigationListener listener){
         this.listener = listener;
@@ -101,6 +115,12 @@ public class LogInPanel extends javax.swing.JPanel {
         lblPW.setForeground(new java.awt.Color(0, 153, 51));
         lblPW.setText("Password:");
         pnlLoginCred.add(lblPW, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, -1, 30));
+
+        jpPW.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                jpPWKeyPressed(evt);
+            }
+        });
         pnlLoginCred.add(jpPW, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, 240, 30));
 
         jCheckBoxShowPassword.setFont(new java.awt.Font("Roboto", 0, 11)); // NOI18N
@@ -158,6 +178,26 @@ public class LogInPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_txtEmailActionPerformed
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+        login();
+    }//GEN-LAST:event_btnLoginActionPerformed
+
+    private void btnSwitchToSignUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSwitchToSignUpActionPerformed
+        if(listener != null) listener.onNavigate("signup");
+        ClearFields();
+        uncheckShowPassword();
+    }//GEN-LAST:event_btnSwitchToSignUpActionPerformed
+
+    private void jCheckBoxShowPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxShowPasswordActionPerformed
+        setCBoxShowPassword();
+    }//GEN-LAST:event_jCheckBoxShowPasswordActionPerformed
+
+    private void jpPWKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jpPWKeyPressed
+        if(evt.getKeyCode() == KeyEvent.VK_ENTER){
+            login();
+        }
+    }//GEN-LAST:event_jpPWKeyPressed
+    
+    private void login(){
         User user = new User(txtEmail.getText(), String.valueOf(jpPW.getPassword()));
         
         String result = logInController.UserFieldValidation(user);
@@ -197,7 +237,7 @@ public class LogInPanel extends javax.swing.JPanel {
                 break;
                 
                 case "To_Change_Password":
-                JOptionPane.showMessageDialog(null, "Account Status: Change Password Required\nPlease contact admin.", "Log in", JOptionPane.WARNING_MESSAGE);
+                loadForceChangePasswordModal();
                 break;
                 
                 default:
@@ -205,17 +245,50 @@ public class LogInPanel extends javax.swing.JPanel {
                 break;
             }
         }
-    }//GEN-LAST:event_btnLoginActionPerformed
+    }
+    
+    private void loadForceChangePasswordModal(){
+        changePasswordPanel = new ChangePasswordPanel();
+        changePasswordPanel.setUserCurrentPassword(jpPW.getPassword());
 
-    private void btnSwitchToSignUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSwitchToSignUpActionPerformed
-        if(listener != null) listener.onNavigate("signup");
-        ClearFields();
-        uncheckShowPassword();
-    }//GEN-LAST:event_btnSwitchToSignUpActionPerformed
+        DefaultOption option = new DefaultOption(){
+            @Override
+            public boolean closeWhenClickOutside(){
+                return true;
+            }
+        };
+        String actions[] = new String[]{"Cancel", "Apply Changes"};
+        GlassPanePopup.showPopup(new SimplePopupBorder(changePasswordPanel, "", actions, (pc, i) -> {
+                if(i==1){
+                    if (changePasswordPanel.pwFieldsValidated()) {
+                        if (!changePasswordPanel.isNewMatchesConfirmPassword()) {
+                            changePasswordPanel.RequirementWarning("Passwords don't match.");
+                        } else if (changePasswordPanel.isCurrentMatchesNewPassword()) {
+                            changePasswordPanel.RequirementWarning("New password must differ from current one.");
+                        } else {
+                            signUpController = new SignUpController();
+                            userDAO = new UserDAO();
 
-    private void jCheckBoxShowPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxShowPasswordActionPerformed
-        setCBoxShowPassword();
-    }//GEN-LAST:event_jCheckBoxShowPasswordActionPerformed
+                            char[] newPassword = changePasswordPanel.getNewPassword();
+                            String hash = signUpController.HashPassword(new String(newPassword));
+                            userDAO.updateUserPasswordHash(hash, User.getCurrentUser().getId());
+                            userDAO.updateUserStatus(1, User.getCurrentUser().getId());
+
+                            Arrays.fill(newPassword, '\0');
+                            ClearFields();
+                            pc.closePopup();
+                            Notifications.getInstance().show(Notifications.Type.SUCCESS, "Change password success!");
+                        }
+                    } else {
+                        changePasswordPanel.RequirementWarning("Password does not meet requirements.");
+                    }
+                }else{
+                    pc.closePopup();
+                }
+            } 
+        )); 
+        
+    }
     
     private void ClearFields(){
         txtEmail.setText("");

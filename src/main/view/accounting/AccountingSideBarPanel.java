@@ -12,6 +12,10 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import main.models.User;
 import main.view.auth.AuthMainFrame;
+import main.view.auth.cards.LogoutConfirmationPanel;
+import raven.popup.DefaultOption;
+import raven.popup.GlassPanePopup;
+import raven.popup.component.SimplePopupBorder;
 
 public class AccountingSideBarPanel extends javax.swing.JPanel {
 
@@ -205,13 +209,38 @@ public class AccountingSideBarPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnCourseActionPerformed
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        loadLogoutConfirmationModal();
+    }//GEN-LAST:event_btnLogoutActionPerformed
+    
+    private void loadLogoutConfirmationModal(){
+        LogoutConfirmationPanel panel = new LogoutConfirmationPanel();
+
+        DefaultOption option = new DefaultOption(){
+            @Override
+            public boolean closeWhenClickOutside(){
+                return true;
+            }
+        };
+        String actions[] = new String[]{"Cancel", "Logout"};
+        GlassPanePopup.showPopup(new SimplePopupBorder(panel, "", actions, (pc, i) -> {
+                if(i==1){
+                    logout();
+                    pc.closePopup();
+                }else{
+                    pc.closePopup();
+                }
+            } 
+        )); 
+    }
+    
+    private void logout(){
         User.setCurrentUser(null); // for system hygene
         Window ancestor = SwingUtilities.getWindowAncestor(this);
         ancestor.dispose();
         AuthMainFrame authFrame = new AuthMainFrame();
         authFrame.setLocationRelativeTo(null);
         authFrame.setVisible(true);
-    }//GEN-LAST:event_btnLogoutActionPerformed
+    }
     
     private void loadUserName() {
         User currentUser = User.getCurrentUser();

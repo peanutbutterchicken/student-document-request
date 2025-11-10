@@ -76,4 +76,30 @@ public class SignUpController {
         }
         return false;
     }
+    
+    public static String validatePassword(char[] pw) { // only used for force change password panel. my bad for being messy -_-
+        if (pw == null || pw.length == 0) {
+            return "Password cannot be empty";
+        }
+        
+        String password = String.valueOf(pw);
+        
+        if (password.length() < 8) {
+            return "Password must be at least 8 characters long";
+        }
+        
+        if (!password.matches(".*[A-Z].*")) {
+            return "Password must contain at least one uppercase letter";
+        }
+        
+        if (!password.matches(".*\\d.*")) {
+            return "Password must contain at least one number";
+        }
+        
+        if (!password.matches(".*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?].*")) {
+            return "Password must contain at least one special character";
+        }
+        
+        return "Password is valid";
+    }
 }

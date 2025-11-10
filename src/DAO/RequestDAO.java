@@ -618,6 +618,7 @@ public class RequestDAO {
         }
         return comp;
     }
+    
     public int getMyTotalCompletedRequestToday(){
         int total = 0;
         String sql = "SELECT COUNT(*) AS total FROM request_history WHERE changed_by = ? AND DATE(created_at) = CURDATE()AND request_status_id = 7 "; // query released documents for staff clarity. instead of completed request
@@ -637,6 +638,7 @@ public class RequestDAO {
         }
         return total;
     }
+    
     public int getTotalCompletedRequestToday(){
         int total = 0;
         String sql = "SELECT COUNT(*) AS total FROM request WHERE DATE(updated_at) = CURDATE() AND request_status_id IN (7,8) ";
