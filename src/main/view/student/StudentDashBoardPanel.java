@@ -70,8 +70,19 @@ public class StudentDashBoardPanel extends javax.swing.JPanel {
         lblCompletedReq = new javax.swing.JLabel();
         pnlAnnouncement = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        jLabel20 = new javax.swing.JLabel();
+        jLabel21 = new javax.swing.JLabel();
+        jLabel22 = new javax.swing.JLabel();
         pnlTransactionDays = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        jLabel23 = new javax.swing.JLabel();
+        jLabel24 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(245, 245, 245));
@@ -251,8 +262,46 @@ public class StudentDashBoardPanel extends javax.swing.JPanel {
         pnlAnnouncement.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 153, 0));
         jLabel3.setText("Announcement");
         pnlAnnouncement.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        jLabel10.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel10.setText("- ICT Department");
+        pnlAnnouncement.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 290, -1));
+
+        jLabel12.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel12.setText("The Student Document Request System will undergo");
+        pnlAnnouncement.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 300, -1));
+
+        jLabel14.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel14.setText("maintenance on November 17, 2025 (Saturday)");
+        pnlAnnouncement.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 290, -1));
+
+        jLabel15.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel15.setText("from 8:00 PM to 11:00 PM.");
+        pnlAnnouncement.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 100, 290, -1));
+
+        jLabel17.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel17.setText("During this period, all  request and payment");
+        pnlAnnouncement.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 290, -1));
+
+        jLabel19.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel19.setText("features will be temporarily unavailable.");
+        pnlAnnouncement.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 140, 290, -1));
+
+        jLabel20.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel20.setText("Please process your requests before the scheduled");
+        pnlAnnouncement.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, 290, -1));
+
+        jLabel21.setFont(new java.awt.Font("Roboto", 0, 12)); // NOI18N
+        jLabel21.setText("downtime.");
+        pnlAnnouncement.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 180, 290, -1));
+
+        jLabel22.setBackground(new java.awt.Color(0, 153, 0));
+        jLabel22.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        jLabel22.setText("Date: November 15, 2025");
+        pnlAnnouncement.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 260, -1));
 
         add(pnlAnnouncement, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, 320, 250));
 
@@ -260,8 +309,19 @@ public class StudentDashBoardPanel extends javax.swing.JPanel {
         pnlTransactionDays.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Roboto", 1, 14)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 153, 0));
         jLabel1.setText("Transaction days");
         pnlTransactionDays.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, -1, -1));
+
+        jLabel23.setBackground(new java.awt.Color(0, 153, 0));
+        jLabel23.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        jLabel23.setText("m/d/y  -  no transaction");
+        pnlTransactionDays.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 170, -1));
+
+        jLabel24.setBackground(new java.awt.Color(0, 153, 0));
+        jLabel24.setFont(new java.awt.Font("Roboto", 1, 12)); // NOI18N
+        jLabel24.setText("m/d/y  - 7:00am - 11:50 am");
+        pnlTransactionDays.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 170, -1));
 
         add(pnlTransactionDays, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 280, 190, 250));
 
@@ -334,10 +394,21 @@ public class StudentDashBoardPanel extends javax.swing.JPanel {
     private javax.swing.JLabel activeRequestIcon3;
     private javax.swing.JLabel activeRequestIcon4;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;

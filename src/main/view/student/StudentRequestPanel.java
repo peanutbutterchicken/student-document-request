@@ -70,6 +70,9 @@ public class StudentRequestPanel extends javax.swing.JPanel {
         btnPayNow = new util.ButtonAction();
         btnNewRequest = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(245, 245, 245));
         setPreferredSize(new java.awt.Dimension(830, 600));
@@ -177,8 +180,18 @@ public class StudentRequestPanel extends javax.swing.JPanel {
         });
         add(btnNewRequest, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 540, 150, 50));
 
-        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(0, 153, 51));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/stp3.png"))); // NOI18N
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 30, 220, 90));
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/stp11.png"))); // NOI18N
+        jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, 220, 90));
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/view/resources/stp2.png"))); // NOI18N
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 30, 220, 90));
+
         add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 390, 790, 140));
     }// </editor-fold>//GEN-END:initComponents
 
@@ -609,6 +622,9 @@ public class StudentRequestPanel extends javax.swing.JPanel {
     private util.ButtonAction btnPayNow;
     private util.ButtonAction btnRefreshList;
     private util.ButtonAction btnView;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;

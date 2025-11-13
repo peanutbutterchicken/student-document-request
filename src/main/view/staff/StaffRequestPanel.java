@@ -9,6 +9,7 @@ import DAO.UserDAO;
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import static java.awt.Frame.NORMAL;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
@@ -348,39 +349,76 @@ public class StaffRequestPanel extends javax.swing.JPanel {
 //      return false;
 //   }
    
-   private void loadStaffEmailProcessRequestPanel(Request req, User requester, List<Document> docs, Payment payment, RequestDAO requestDAO){
-       emailController = new EmailServiceController();
-       
-       staffEmailProcessRequestPanel = new StaffEmailProcessRequestPanel(req, requester, docs, payment);
-       staffEmailProcessRequestPanel.setTxtDocRequested(docs);
-         
-       DefaultOption option = new DefaultOption(){
+    private void loadStaffEmailProcessRequestPanel(Request req, User requester, List<Document> docs, Payment payment, RequestDAO requestDAO) {
+        emailController = new EmailServiceController();
+
+        staffEmailProcessRequestPanel = new StaffEmailProcessRequestPanel(req, requester, docs, payment);
+        staffEmailProcessRequestPanel.setTxtDocRequested(docs);
+
+        DefaultOption option = new DefaultOption() {
             @Override
-            public boolean closeWhenClickOutside(){
+            public boolean closeWhenClickOutside() {
                 return true;
             }
         };
+
         String actions[] = new String[]{"Cancel", "Send Attachments"};
         GlassPanePopup.showPopup(new SimplePopupBorder(staffEmailProcessRequestPanel, "Process Request: Email", actions, (pc, i) -> {
-                if(i==1){
-//                    loadLoadingPanel();
-                    emailController.sendEmailWithAttachments(
-                            requester.getEmail(),
-                            "Student Document Request System:",
-                            "Documents:",
-                            staffEmailProcessRequestPanel.getSelectedFileList());
-                    requestDAO.updateRequestStatus(7, req.getID());
-                    requestDAO.addRequestHistory(req.getID(), 7, "");
-                    loadAllRequestSummaryForStaff();
-                    pc.closePopup();
+            if (i == 1) {
+                List<File> files = staffEmailProcessRequestPanel.getSelectedFileList();
+                if (files == null || files.isEmpty()) {
+                    notifyWarning("No Selected Files");
+                    return;
                 }
-                else{
-                    pc.closePopup();
-                }
-            } 
-        ));  
-       
-   }
+
+                DefaultOption confirmOption = new DefaultOption() {
+                    @Override
+                    public boolean closeWhenClickOutside() {
+                        return true;
+                    }
+                };
+
+                String confirmActions[] = new String[]{"Cancel", "Send"};
+                GenericModalPanel confirmPanel = new GenericModalPanel(
+                        "Ready to Send?",
+                        "Double-check your email and attachments before sending."
+                );
+
+                GlassPanePopup.showPopup(new SimplePopupBorder(confirmPanel, "", confirmActions, (confirmPc, confirmIndex) -> {
+                    if (confirmIndex == 1) {
+                        emailController.sendEmailWithAttachments(
+                                requester.getEmail(),
+                                "Student Document Request System:",
+                                "Documents:",
+                                files
+                        );
+
+                        requestDAO.updateRequestStatus(7, req.getID());
+                        requestDAO.addRequestHistory(req.getID(), 7, "");
+                        loadAllRequestSummaryForStaff();
+
+                        GenericModalPanel successPanel = new GenericModalPanel(
+                                "Email Sent Successfully",
+                                "Your attachments have been delivered."
+                        );
+
+                        String successActions[] = new String[]{"Close"};
+                        GlassPanePopup.showPopup(new SimplePopupBorder(successPanel, "", successActions, (successPc, successIndex) -> {
+                            successPc.closePopup();
+                        }));
+
+                        confirmPc.closePopup();
+                        pc.closePopup();
+                    } else {
+                        confirmPc.closePopup();
+                    }
+                }));
+            } else {
+                pc.closePopup();
+            }
+        }));
+    }
+
    
    private void loadLoadingPanel(){
        
